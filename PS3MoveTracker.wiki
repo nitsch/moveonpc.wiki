@@ -1,0 +1,4 @@
+#summary Describing setup and details of the PS3 Move tracker demo program
+
+<img src="http://moveonpc.googlecode.com/svn/wiki/ps3movetracker_small.jpg" align="center" />
+
