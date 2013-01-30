@@ -1,0 +1,18 @@
+#summary Overview of HID reports
+
+= Readable reports =
+
+ * BT Input report 0x01: [InputReport Sensor data]
+ * BT Feature report 0x04: Bluetooth addresses
+ * BT Feature report 0x10: [CalibrationData Calibration data]
+ * BT Feature report 0x11
+ * BT Feature report 0xE0
+ * BT Feature report 0xF1
+ * BT Feature report 0xF7
+ * BT Feature report 0xF8
+ * BT Feature report 0xF9: Firmware version
+ * BT Feature report 0xFB
+
+= Writable reports =
+
+ * USB Feature report 0x05: Bluetooth master address
