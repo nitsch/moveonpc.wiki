@@ -15,5 +15,5 @@
 
 = Writable reports =
 
- * USB Feature report 0x02: Sphere color and rumble
+ * BT Feature report 0x02: Sphere color and rumble
  * USB Feature report 0x05: Bluetooth master address
