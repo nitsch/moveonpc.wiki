@@ -29,3 +29,32 @@ The default responses are `0x00`. But depending on which Sharp Shooter buttons a
 || *Response* || || || `0x10` || `0xFF` || `0x80` || `0xFF` || || || _Trigger_ pressed ||
 || *Response* || || || || || || || `0x10` || || _Triangle_ button pressed ||
 || *Response* || || || || || || || `0x80` || || _Square_ button pressed ||
+
+
+== Accessing the values ==
+
+In order to make the Sharp Shooter's button state available via Bluetooth, these values are mapped to specific positions in the Move controller's [InputReport Input Report]. The following offsets are referring to the Input Report.
+
+=== Detecting the device ===
+
+Plugging the Sharp Shooter into the EXT socket sets bit `0x001` at offset `0x03`. Unplugging clears it again.
+
+=== Weapon selection ===
+
+The selected weapon is mapped to a single byte at offset `0x2C` using the same bit mask as in the I²C communication (see table above).
+
+=== Reload button ===
+
+Pressing the _Reload_ button sets bit `0x80` at offset `0x2C`.
+
+=== Move button ===
+
+Pressing the _Move_ button has the same effect as pressing the Move controller's _Move_ button (see the [InputReport#Buttons_3_(PS,_Move,_T) Input Report]), i.e. both sources cannot be distinguished.
+
+=== Trigger ===
+
+Pulling the _Trigger_ sets the bit 0x40 at offset 0x2C. Additionally it sets the T button values in the Input Report just as fully depressing the Move controller's T button (see [InputReport#T_button_values T button values]).
+
+=== Triangle and Square buttons ===
+
+Pressing the _Triangle_ or the _Square_ button has the same effect as pressing the Move controller's corresponding button (see the [InputReport#Buttons_2_(X,_Square,_Circle,_Triangle) Input Report]), i.e. both sources cannot be distinguished.
