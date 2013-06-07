@@ -54,6 +54,7 @@ Accelerometers, gyroscopes and the analog T button each report two values per re
 || 0x28 || 2 || Z-axis magnetometer_^note 1^_ ||
 || 0x29 || 2 || Y-axis magnetometer_^note 3^_ ||
 || 0x2B || 1 || Timestamp (lower byte) ||
+|| 0x2C || 1 || External device data ||
 
 _note 1_: This field actually covers 12 bits. Only the _upper_ nibble of the byte at the specified offset+1 belongs to this field. The lower nibble belongs to the following field.
 
@@ -126,3 +127,8 @@ int decode_12bit_signed(int x) {
     return (((x) & 0x800)?(-(((~(x)) & 0xFFF) + 1)):(x));
 }
 }}}
+
+
+== External device data ==
+
+Devices plugged into the EXT socket report data using this byte. Currently, the only device using this interface is the [SharpShooter Sharp Shooter attachment].
