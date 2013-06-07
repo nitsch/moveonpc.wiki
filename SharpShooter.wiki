@@ -37,24 +37,24 @@ In order to make the Sharp Shooter's button state available via Bluetooth, these
 
 === Detecting the device ===
 
-Plugging the Sharp Shooter into the EXT socket sets bit `0x001` at offset `0x03`. Unplugging clears it again.
+Plugging the Sharp Shooter into the EXT socket sets bit `0x001` at [InputReport#Buttons_3_(PS,_Move,_T) offset 0x03]. Unplugging clears it again.
 
 === Weapon selection ===
 
-The selected weapon is mapped to a single byte at offset `0x2C` using the same bit mask as in the I²C communication (see table above).
+The selected weapon is mapped to a single byte at [InputReport#External_device_data offset 0x2C] using the same bit mask as in the I²C communication (see table above).
 
 === Reload button ===
 
-Pressing the _Reload_ button sets bit `0x80` at offset `0x2C`.
+Pressing the _Reload_ button sets bit `0x80` at [InputReport#External_device_data offset 0x2C].
 
 === Move button ===
 
-Pressing the _Move_ button has the same effect as pressing the Move controller's _Move_ button (see the [InputReport#Buttons_3_(PS,_Move,_T) Input Report]), i.e. both sources cannot be distinguished.
+Pressing the _Move_ button has the same effect as pressing the [InputReport#Buttons_3_(PS,_Move,_T) Move controller's Move button], i.e. both sources cannot be distinguished.
 
 === Trigger ===
 
-Pulling the _Trigger_ sets the bit 0x40 at offset 0x2C. Additionally it sets the T button values in the Input Report just as fully depressing the Move controller's T button (see [InputReport#T_button_values T button values]).
+Pulling the _Trigger_ sets the bit 0x40 at offset 0x2C. Additionally it sets the [InputReport#T_button_values T button values] in the Input Report just as fully depressing the Move controller's T button.
 
 === Triangle and Square buttons ===
 
-Pressing the _Triangle_ or the _Square_ button has the same effect as pressing the Move controller's corresponding button (see the [InputReport#Buttons_2_(X,_Square,_Circle,_Triangle) Input Report]), i.e. both sources cannot be distinguished.
+Pressing the _Triangle_ or the _Square_ button has the same effect as pressing the [InputReport#Buttons_2_(X,_Square,_Circle,_Triangle) Move controller's corresponding button], i.e. both sources cannot be distinguished.
