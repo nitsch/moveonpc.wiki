@@ -76,7 +76,7 @@ This is a bit mask that indicates if _X_ (`0x40`), _Square_ (`0x80`), _Circle_ (
 
 == Buttons 3 (PS, Move, T) ==
 
-This is a bit mask that indicates if _PS_ (`0x010`), _Move_ (`0x084`) or the analog _T_ button (`0x108`) are pressed. The corresponding bits are set while the button is depressed.
+This is a bit mask that indicates if _PS_ (`0x0001`), _Move_ (`0x4008`) or the analog _T_ button (`0x8010`) are pressed. The corresponding bits are set while the button is depressed. Note that the upper byte of this bit mask is applied to the byte at offset `0x04` while the lower byte of this bit mask is applied to the byte at offset `0x03`.
 
 
 == Sequence number ==
