@@ -1,0 +1,10 @@
+#summary Description of the Move controller's hardware and firmware.
+
+= Hardware =
+
+== Extension Socket ==
+
+On its bottom side, the Move controller features an extension socket (labeled _EXT_ on the plastic casing) which allows external devices such as the [SharpShooter Sharp Shooter] to be connected to the controller. The socket is mounted on a small separate board that is connected to the main board by a 9-pin flat ribbon cable.
+
+
+= Firmware =
