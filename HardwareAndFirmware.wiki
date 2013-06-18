@@ -8,15 +8,11 @@ On its bottom side, the Move controller features an 8-pin extension socket (labe
 
 <table align="center">
 <tr>
-    <td><img src="http://moveonpc.googlecode.com/svn/wiki/extension_port.jpg" /></td>
+    <td><img src="http://wiki.moveonpc.googlecode.com/git/extension_port.jpg" /></td>
+    <td><img src="http://wiki.moveonpc.googlecode.com/git/connector_board.jpg" /></td>
 </tr>
 <tr>
     <td>Move's EXT Port (with pins subsequently labeled)</td>
-</tr>
-<tr>
-    <td><img src="http://moveonpc.googlecode.com/svn/wiki/connector_board.jpg" /></td>
-</tr>
-<tr>
     <td>Move's Connector Board</td>
 </tr>
 </table>
@@ -25,7 +21,7 @@ While the socket looks very similar to a micro USB jack at first glance, it is s
 
 === Resources ===
 
- * <a href="http://moveonpc.googlecode.com/svn/wiki/connector_board_schematic.pdf">Connector Board schematic as PDF</a>
+ * <a href="http://wiki.moveonpc.googlecode.com/git/connector_board_schematic.pdf">Connector Board schematic as PDF</a>
 
 
 = Firmware =
