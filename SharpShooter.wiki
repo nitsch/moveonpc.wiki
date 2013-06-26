@@ -4,7 +4,7 @@
 
 http://us.playstation.com/ps3/accessories/playstation-move-sharp-shooter-ps3.html
 
-The Move controller and the Sharp Shooter attachment communicate using the [http://en.wikipedia.org/wiki/I%C2%B2C I²C] interface, with the Move acting as _master node_ and a bus speed of 400 kbit/s (Fast Mode). The Sharp Shooter is plugged into the controller's extension socket (EXT) which provides the data interface and the power supply.
+The Move controller and the Sharp Shooter attachment communicate using the [http://en.wikipedia.org/wiki/I%C2%B2C I²C] interface, with the Move acting as _master node_ and a bus speed of 400 kbit/s (Fast Mode). The Sharp Shooter is plugged into the controller's [HardwareAndFirmware#Extension_Socket Extension Socket] (EXT) which provides the data interface and the power supply.
 
 = Protocol =
 
@@ -66,7 +66,7 @@ The Sharp Shooter is connected to the controller via the [HardwareAndFirmware#Ex
     <td><img src="http://wiki.moveonpc.googlecode.com/git/sharpshooter_extension_plug.jpg" /></td>
 </tr>
 <tr>
-    <td>Sharp Shooters EXT Plug (with pins subsequently labeled)</td>
+    <td>Sharp Shooter's EXT Plug (with pins subsequently labeled)</td>
 </tr>
 </table>
 
