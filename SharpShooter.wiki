@@ -61,6 +61,15 @@ Pressing the _Triangle_ or the _Square_ button has the same effect as pressing t
 
 The Sharp Shooter is connected to the controller via the [HardwareAndFirmware#Extension_Socket Extension Socket] on the Connector Board. Interestingly, it uses a 6-pin plug, so the socket's first and last pin are not used.
 
+<table align="center">
+<tr>
+    <td><img src="http://wiki.moveonpc.googlecode.com/git/sharpshooter_extension_plug.jpg" /></td>
+</tr>
+<tr>
+    <td>Sharp Shooters EXT Plug (with pins subsequently labeled)</td>
+</tr>
+</table>
+
 || *[HardwareAndFirmware#Extension_Socket EXT pin (J15 in schematic)]* || *Sharp Shooter pin* || *Function on Sharp Shooter board* ||
 || 1 || — || — ||
 || 2 || 1 || VCC (3.2 V) ||
