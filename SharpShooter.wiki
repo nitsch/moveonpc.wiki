@@ -70,3 +70,9 @@ The Sharp Shooter is connected to the controller via the [HardwareAndFirmware#Ex
 || 6 || 5 || I²C Data (SDA) ||
 || 7 || 6 || GND ||
 || 8 || — || — ||
+
+== Resources ==
+
+ * <a href="http://wiki.moveonpc.googlecode.com/git/sharpshooter_board_schematic.pdf">Sharp Shooter Board schematic as PDF</a>
+
+
