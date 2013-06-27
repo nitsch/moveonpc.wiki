@@ -63,9 +63,11 @@ The Sharp Shooter is connected to the controller via the [HardwareAndFirmware#Ex
 
 <table align="center">
 <tr>
-    <td><img src="http://wiki.moveonpc.googlecode.com/git/sharpshooter_extension_plug.jpg" /></td>
+    <td width="360"><img src="http://wiki.moveonpc.googlecode.com/git/sharpshooter_disassembled.jpg" /></td>
+    <td width="360"><img src="http://wiki.moveonpc.googlecode.com/git/sharpshooter_extension_plug.jpg" /></td>
 </tr>
 <tr>
+    <td>Disassembled Sharp Shooter</td>
     <td>Sharp Shooter's EXT Plug (with pins subsequently labeled)</td>
 </tr>
 </table>
@@ -87,7 +89,7 @@ The Sharp Shooter is connected to the controller via the [HardwareAndFirmware#Ex
 </tr>
 <tr>
     <td>Sharp Shooter board, top side</td>
-    <td>Sharp Shooter board, bottom side (test pads subsequently labeled)</td>
+    <td>Sharp Shooter board, bottom side (with test pads subsequently labeled, see schematic below)</td>
 </tr>
 </table>
 
