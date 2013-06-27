@@ -80,6 +80,15 @@ The Sharp Shooter is connected to the controller via the [HardwareAndFirmware#Ex
 || 7 || 6 || GND ||
 || 8 || — || — ||
 
+<table align="center">
+<tr>
+    <td><img src="http://wiki.moveonpc.googlecode.com/git/sharpshooter_board_bottom_labeled.jpg" /></td>
+</tr>
+<tr>
+    <td>Sharp Shooter board, bottom side (test pads subsequently labeled)</td>
+</tr>
+</table>
+
 == Resources ==
 
  * <a href="http://wiki.moveonpc.googlecode.com/git/sharpshooter_board_schematic.pdf">Sharp Shooter Board schematic as PDF</a>
