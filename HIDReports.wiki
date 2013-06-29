@@ -27,7 +27,11 @@
 == Readable reports ==
 
  * USB/BT Feature report 0xF5: Bluetooth master address
+   * the address aa:bb:cc:dd:ee:ff is reported as `01 00 aa bb cc dd ee ff`, i.e. the address starts at offset `0x02`
+   * NOTE: unlike with the Move controller, the address is not stored backwards in the report
 
 == Writable reports ==
 
  * USB Feature report 0xF5: Bluetooth master address
+   * the address aa:bb:cc:dd:ee:ff must be written as `01 00 AA BB CC DD EE FF`, i.e. with the address starting at offset `0x02`
+   * NOTE: unlike with the Move controller, the address is not to be written backwards in the report
