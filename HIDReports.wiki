@@ -1,6 +1,8 @@
 #summary Overview of HID reports
 
-= Readable reports =
+= Move controller =
+
+== Readable reports ==
 
  * BT Input report 0x01: [InputReport Sensor data]
  * BT Feature report 0x04: Bluetooth addresses
@@ -13,8 +15,19 @@
  * BT Feature report 0xF9: Firmware version
  * BT Feature report 0xFB
 
-= Writable reports =
+== Writable reports ==
 
  * BT Feature report 0x02: Sphere color and rumble
  * USB Feature report 0x05: Bluetooth master address
  * USB Feature report 0xFA: Sphere color (keeps glowing without need to refresh)
+
+
+= Move Navigation controller =
+
+== Readable reports ==
+
+ * USB/BT Feature report 0xF5: Bluetooth master address
+
+== Writable reports ==
+
+ * USB Feature report 0xF5: Bluetooth master address
