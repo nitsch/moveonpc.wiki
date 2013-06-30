@@ -23,8 +23,8 @@ Description of directional buttons assumes that the Move Navigation is held with
 || 0x02 || 1 || L3 button ||
 || 0x03 || 1 || Buttons (X, Circle, L1, L2) ||
 || 0x04 || 1 || PS button ||
-|| 0x06 || 1 || Stick X ||
-|| 0x07 || 1 || Stick Y ||
+|| 0x06 || 1 || Stick X-axis ||
+|| 0x07 || 1 || Stick Y-axis ||
 || 0x0E || 1 || D-pad UP ||
 || 0x0F || 1 || D-pad RIGHT ||
 || 0x10 || 1 || D-pad DOWN ||
@@ -67,4 +67,3 @@ These fields contain data of the _Circle_ and _X_ button, respectively. Since th
 == Battery level ==
 
 This field reports the controller's battery level, a value of `0x05` meaning fully charged. If the controller is connected via USB cable the value is fixed at `0xEE`. 
-
