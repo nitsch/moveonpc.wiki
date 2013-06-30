@@ -56,9 +56,13 @@ These fields contain directional data of the analog stick. The manual calls it t
 
 These fields indicate the state of buttons on the analog pad. The manual calls it the _directional buttons_. Values are ranging from `0x00` (not pressed) to `0xFF` (fully depressed).
 
-== L1, L2 buttons ==
+== L1, L2 button values ==
 
-These fields indicate the position of the analog _L1_ or _L2_ button, respectively. Values are ranging from `0x00` (not pressed) to `0xFF` (fully depressed).
+These fields indicate the position of the analog _L1_ and _L2_ button, respectively. Values are ranging from `0x00` (not pressed) to `0xFF` (fully depressed).
+
+== Circle, X button values ==
+
+These fields contain data of the _Circle_ and _X_ button, respectively. Since these buttons are only digital, the value is always either `0x00` (not pressed) or `0xFF` (depressed) but never anything in between.
 
 == Battery level ==
 
