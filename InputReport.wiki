@@ -96,7 +96,7 @@ This is a 16-bit counter that continuously increases with every report and overf
 
 == Battery level ==
 
-This field reports the controller's battery level, a value of `0x05` meaning fully charged. If the controller is connected via USB cable the value is fixed at `0xEE`.
+This field reports the controller's battery level, a value of `0x05` meaning fully charged. If the controller is connected via USB cable the value is either `0xEE` (charging) or `0xEF` (fully charged).
 
 
 == Accelerometer ==
