@@ -8,7 +8,7 @@ The Move controller and the Sharp Shooter attachment communicate using the [http
 
 = Protocol =
 
-The Sharp Shooter uses the slave address `0xA0`. The Move sends single-byte queries (`Q`) to this address and receives single-byte responses (`R`) that encode the Sharp Shooter's current button states. The Move sends 8 of these queries in a repeating pattern:
+The Sharp Shooter uses the slave address `0xA0` – the read/write bit is included as LSB, so the read address is `0xA1` and the write address is `0xA0`. The Move sends single-byte queries (`Q`) to this address and receives single-byte responses (`R`) that encode the Sharp Shooter's current button states. The Move sends 8 of these queries in a repeating pattern:
 
 {{{
 [Q 0x00] [R 0x??], [Q 0x01] [R 0x??], ..., [Q 0x07] [R 0x??], [Q 0x00] [R 0x??], [Q 0x01] [R 0x??], ...
@@ -96,5 +96,3 @@ The Sharp Shooter is connected to the controller via the [HardwareAndFirmware#Ex
 == Resources ==
 
  * <a href="http://wiki.moveonpc.googlecode.com/git/sharpshooter_board_schematic.pdf">Sharp Shooter Board schematic as PDF</a>
-
-
