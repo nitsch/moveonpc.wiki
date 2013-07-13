@@ -75,7 +75,7 @@ The Sharp Shooter is connected to the controller via the [HardwareAndFirmware#Ex
 || *[HardwareAndFirmware#Extension_Socket EXT pin (J15 in schematic)]* || *Sharp Shooter pin* || *Function on Sharp Shooter board* ||
 || 1 || — || — ||
 || 2 || 1 || VCC (3.2 V) ||
-|| 3 || 2 || GND ||
+|| 3 || 2 || GND (signals the Move that an EXT device was plugged in/out) ||
 || 4 || 3 || _unknown_ ||
 || 5 || 4 || I²C Clock (SCL) ||
 || 6 || 5 || I²C Data (SDA) ||
