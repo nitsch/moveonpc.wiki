@@ -17,7 +17,7 @@ On its bottom side, the Move controller features an 8-pin extension socket (labe
 </tr>
 </table>
 
-While the socket looks very similar to a micro USB jack at first glance, it is something different – too many pins, among other things. We have yet to find out which connector exactly this is.
+While the socket looks very similar to a micro USB jack at first glance, it is something different. It is used by Nikon (and other manufacturers) for its digital cameras and goes by the name of _UC-E6_. Note that you will often find this connector mistakenly labeled as "mini USB 8 pin" or "micro USB 8 pin", even though it is _not_ a USB connector.
 
 === Resources ===
 
