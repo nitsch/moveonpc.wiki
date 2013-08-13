@@ -13,7 +13,7 @@
  * BT Feature report 0xF7
  * BT Feature report 0xF8
  * BT Feature report 0xF9: Firmware version
- * BT Feature report 0xFB
+ * BT Feature report 0xFB: Debug data? (state of an internal variable and the output pins PB0–15, PE0–15)
 
 == Writable reports ==
 
@@ -36,4 +36,3 @@
  * USB Feature report 0xF5: Bluetooth master address
    * the address aa:bb:cc:dd:ee:ff must be written as `01 00 AA BB CC DD EE FF`, i.e. with the address starting at offset `0x02`
    * NOTE: unlike with the Move controller, the address is not to be written backwards in the report
-
