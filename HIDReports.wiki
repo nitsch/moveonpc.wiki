@@ -10,7 +10,7 @@
  * BT Feature report 0x11
  * BT Feature report 0xE0: external device access control (EXT connector)
  * BT Feature report 0xF1: internal Flash RW
- * BT Feature report 0xF7
+ * BT Feature report 0xF7: [FeatureReport0xF7 miscellaneous debug data]
  * BT Feature report 0xF8
  * BT Feature report 0xF9: Firmware version
  * BT Feature report 0xFB: Debug data? (state of an internal variable and the output pins PB0–15, PE0–15)
