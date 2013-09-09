@@ -8,24 +8,24 @@ The Move controller and the Sharp Shooter attachment communicate using the [http
 
 = Protocol =
 
-The Sharp Shooter uses the slave address `0xA0` – the read/write bit is included as LSB, so the read address is `0xA1` and the write address is `0xA0`. The Move sends single-byte queries (`Q`) to this address and receives single-byte responses (`R`) that encode the Sharp Shooter's current button states. The Move sends 8 of these queries in a repeating pattern:
+The Sharp Shooter uses the slave address `0xA0` – the read/write bit is included as LSB, so the read address is `0xA1` and the write address is `0xA0`. The Move sends single-byte queries (`Q`) to this address and receives single-byte responses (`R`) that encode the Sharp Shooter's current button states. The Move sends 6 of these queries in a repeating pattern:
 
 {{{
-[Q 0x00] [R 0x??], [Q 0x01] [R 0x??], ..., [Q 0x07] [R 0x??], [Q 0x00] [R 0x??], [Q 0x01] [R 0x??], ...
+[Q 0x02] [R 0x??], [Q 0x03] [R 0x??], ..., [Q 0x07] [R 0x??], [Q 0x02] [R 0x??], [Q 0x03] [R 0x??], ...
 }}}
 
 The default responses are `0x00`. But depending on which Sharp Shooter buttons are currently pressed, certain bits in the responses are set:
 
-|| || || || || || || || || || *Sharp Shooter button state* ||
-|| *Query* || `0x00` || `0x01` || `0x02` || `0x03` || `0x04` || `0x05` || `0x06` || `0x07` || ||
-|| *Response* || || || || || || || || `0x01` || _Weapon 1_ selected ||
-|| *Response* || || || || || || || || `0x02` || _Weapon 2_ selected ||
-|| *Response* || || || || || || || || `0x04` || _Weapon 3_ selected ||
-|| *Response* || || || || || || || || `0x80` || _Reload_ button pressed ||
-|| *Response* || || || || || `0x40` || || || || _Move_ button pressed ||
-|| *Response* || || || `0x10` || `0xFF` || `0x80` || `0xFF` || || || _Trigger_ pressed ||
-|| *Response* || || || || || || || `0x10` || || _Triangle_ button pressed ||
-|| *Response* || || || || || || || `0x80` || || _Square_ button pressed ||
+|| || || || || || || || *Sharp Shooter button state* ||
+|| *Query* || `0x02` || `0x03` || `0x04` || `0x05` || `0x06` || `0x07` || ||
+|| *Response* || || || || || || `0x01` || _Weapon 1_ selected ||
+|| *Response* || || || || || || `0x02` || _Weapon 2_ selected ||
+|| *Response* || || || || || || `0x04` || _Weapon 3_ selected ||
+|| *Response* || || || || || || `0x80` || _Reload_ button pressed ||
+|| *Response* || || || `0x40` || || || || _Move_ button pressed ||
+|| *Response* || `0x10` || `0xFF` || `0x80` || `0xFF` || || || _Trigger_ pressed ||
+|| *Response* || || || || || `0x10` || || _Triangle_ button pressed ||
+|| *Response* || || || || || `0x80` || || _Square_ button pressed ||
 
 
 = Accessing the values =
