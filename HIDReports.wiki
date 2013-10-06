@@ -23,7 +23,7 @@
  * BT Feature report 0xA0: 32 random bytes, as "challenge" of some challenge-response scheme
  * BT Feature report 0xE0: external device access control (EXT connector)
  * BT Feature report 0xF1: internal Flash RW
- * USB Feature report 0xF2: Controller's operation mode (also appears as USB device with a different PID)
+ * USB Feature report 0xF2: [WriteFeatureReport0xF2 Controller's operation mode]
  * USB Feature report 0xFA: Sphere color (keeps glowing without need to refresh)
  * USB report 0xFB: Debug data? (set state of the output pins PB0–15, PE0–15 and a related internal variable)
 
