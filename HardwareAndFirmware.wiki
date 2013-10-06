@@ -36,7 +36,7 @@ There are two ways to enabled USB DFU mode. Either use the [WriteFeatureReport0x
 
 Tie the [#Extension_Socket EXT port's] pins 5 and 6 to GND, press and hold the PS button, and then reset the Move using the small Reset button on the backside of the controller. The easiest way to achieve the first part, is to use a thin paper clip or something similar that fits into the Move's EXT port. The socket's shield is connected to GND, so you can use the paper clip to connect pins 5 and 6 with it. Be sure not to short any other pins though! Use another paper clip or a sharp pen for pressing the Reset button.
 
-Once the little red LED near the Move's USB plug starts flashing in an unfamiliar way, you are done. You can then remove the paper clip from the EXT port and release the PS button.
+Once the little red LED near the Move's USB socket starts flashing in an unfamiliar way, you are done. You can then remove the paper clip from the EXT port and release the PS button.
 
 == Accessing Flash memory ==
 
