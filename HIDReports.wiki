@@ -8,7 +8,7 @@
  * BT Feature report 0x04: Bluetooth addresses
  * BT Feature report 0x10: [CalibrationData Calibration data]
  * BT Feature report 0x11
- * BT Feature report 0xA1: 23 byte (including report ID), as "response" of some challenge-response scheme (see writable BT Feature report 0xA0 and comments on the bottom of this page)
+ * BT Feature report 0xA1: "Response" in [Authentication authentication scheme with the PS3]
  * BT Feature report 0xE0: external device access control (EXT connector)
  * BT Feature report 0xF1: internal Flash RW
  * BT Feature report 0xF7: [FeatureReport0xF7 miscellaneous debug data]
@@ -20,7 +20,7 @@
 
  * BT Feature report 0x02: Sphere color and rumble
  * USB Feature report 0x05: Bluetooth master address
- * BT Feature report 0xA0: 32 random bytes, as "challenge" of some challenge-response scheme
+ * BT Feature report 0xA0: "Challenge" in [Authentication authentication scheme with the PS3]
  * BT Feature report 0xE0: external device access control (EXT connector)
  * BT Feature report 0xF1: internal Flash RW
  * USB Feature report 0xF2: [WriteFeatureReport0xF2 Controller's operation mode]
