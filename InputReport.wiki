@@ -30,8 +30,8 @@ Accelerometers, gyroscopes and the analog T button each report two values per re
 || 0x00 || 1 || HID Report ID (always 0x01) ||
 || 0x01 || 1 || Buttons 1 (Start, Select) ||
 || 0x02 || 1 || Buttons 2 (X, Square, Circle, Triangle) ||
-|| 0x03 || 2 || Buttons 3 (PS, Move, T) and EXT_^note 1^_ ||
-|| 0x04 || 1 || Sequence number_^note 2^_ ||
+|| 0x03 || 2_^note 1^_ || Buttons 3 (PS, Move, T) and EXT ||
+|| 0x04 || 1_^note 2^_ || Sequence number ||
 || 0x05 || 1 || T button values (1st half-frame) ||
 || 0x06 || 1 || T button values (2nd half-frame) ||
 || 0x07 || 4 || always 0x7F7F7F7F ||
@@ -49,10 +49,10 @@ Accelerometers, gyroscopes and the analog T button each report two values per re
 || 0x1F || 2 || X-axis gyroscope (2nd half-frame) ||
 || 0x21 || 2 || Z-axis gyroscope (2nd half-frame) ||
 || 0x23 || 2 || Y-axis gyroscope (2nd half-frame) ||
-|| 0x25 || 2 || Temperature_^note 1^_ ||
-|| 0x26 || 2 || X-axis magnetometer_^note 3^_||
-|| 0x28 || 2 || Z-axis magnetometer_^note 1^_ ||
-|| 0x29 || 2 || Y-axis magnetometer_^note 3^_ ||
+|| 0x25 || 2_^note 1^_ || Temperature ||
+|| 0x26 || 2_^note 3^_ || X-axis magnetometer ||
+|| 0x28 || 2_^note 1^_ || Z-axis magnetometer ||
+|| 0x29 || 2_^note 3^_ || Y-axis magnetometer ||
 || 0x2B || 1 || Timestamp (lower byte) ||
 || 0x2C || 5 || External device data ||
 
