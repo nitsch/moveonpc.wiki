@@ -23,4 +23,4 @@ In the above table, a `1` indicates that the LED is lit while a `0` indicates th
 
 The most useful function, at the moment, is setting USB DFU mode since this allows you to comfortably [HardwareAndFirmware#Firmware access the Move's firmware] via USB.
 
-Changing the operation mode will make the Move identify as different USB device. In USB DFU mode, its PID will be 0x04DC and it appears as "SCE STDFU 0200". In BT DFU mode, its PID will be 0x03D6 and it appears as "SCE BTSTDFU 0200".
+Changing the operation mode will make the Move identify as different USB device. In USB DFU mode, its PID will be 0x04DC and it appears as "SCE STDFU 0200". In BT DFU mode, its PID will be 0x03D6 and it appears as "SCE BTDFU 0200".
