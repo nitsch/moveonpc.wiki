@@ -22,8 +22,8 @@ The default responses are `0x00`. But depending on which Sharp Shooter buttons a
 || *Response* || || || || || || `0x02` || _Weapon 2_ selected ||
 || *Response* || || || || || || `0x04` || _Weapon 3_ selected ||
 || *Response* || || || || || || `0x80` || _Reload_ button pressed ||
-|| *Response* || || || `0x40` || || || || _Move_ button pressed ||
-|| *Response* || `0x10` || `0xFF` || `0x80` || `0xFF` || || || _Trigger_ pressed ||
+|| *Response* || `0x08` || || `0x40` || || || || _Move_ button pressed ||
+|| *Response* || `0x10` || `0xFF` || `0x80` || `0xFF` || || `0x40` || _Trigger_ pressed ||
 || *Response* || || || || || `0x10` || || _Triangle_ button pressed ||
 || *Response* || || || || || `0x80` || || _Square_ button pressed ||
 
@@ -50,7 +50,7 @@ Pressing the _Move_ button has the same effect as pressing the [InputReport#Butt
 
 == Trigger ==
 
-Pulling the _Trigger_ sets the bit 0x40 at offset 0x2C. Additionally it sets the [InputReport#T_button_values T button values] in the Input Report just as fully depressing the Move controller's T button.
+Pulling the _Trigger_ sets the bit 0x40 at offset 0x2C. Additionally it sets the [InputReport#T_button_values T button values] and [InputReport#Buttons_3_(PS,_Move,_T)_and_EXT T button bits] in the Input Report just as fully depressing the Move controller's T button.
 
 == Triangle and Square buttons ==
 
