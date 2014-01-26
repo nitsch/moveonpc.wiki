@@ -19,6 +19,7 @@
 == Writable reports ==
 
  * BT Feature report 0x02: Sphere color and rumble
+ * USB/BT Feature report 0x03: PWM frequency used for driving the sphere's color LEDs
  * USB Feature report 0x05: Bluetooth master address
  * BT Feature report 0xA0: "Challenge" in [Authentication authentication scheme with the PS3]
  * BT Feature report 0xE0: external device access control (EXT connector)
