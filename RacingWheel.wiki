@@ -1,0 +1,48 @@
+#summary Description of the Racing Wheel attachment
+
+= Introduction =
+
+http://us.playstation.com/ps3/accessories/playstation-move-racing-wheel-ps3.html
+
+For a detailed technical description of the Move's EXT interface see the wiki page on [ExtensionDevices extension devices].
+
+
+= Configuration data =
+
+{{{
+81 01 00 00 00 00 00 3c 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+a0 02 01 01 00 a0 03 01 01 01 a0 04 01 04 2b a0
+05 01 04 2c a0 06 01 04 2d a0 07 01 04 2e a0 08
+01 04 2f 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+}}}
+
+For an interpretation of this data see the section about [ExtensionDevices#Initialization_and_configuration initialization and configuration] of exension devices.
+
+
+= Protocol =
+
+The Racing Wheel uses the slave address `0xA0` – the read/write bit is included as LSB, so the read address is `0xA1` and the write address is `0xA0`. The Move sends single-byte feature queries to this address and receives single-byte responses that encode the Racing Wheel's current button states.
+
+|| || || || || || || || || *Racing Wheel button state* ||
+|| *Query* || `0x02` || `0x03` || `0x04` || `0x05` || `0x06` || `0x07` || `0x08` || ||
+|| *Response* || || || || || || || || ||
+|| *Response* || || || || || || || || ||
+|| *Response* || || || || || || || || ||
+|| *Response* || || || || || || || || ||
+|| *Response* || || || || || || || || ||
+|| *Response* || || || || || || || || ||
+|| *Response* || || || || || || || || ||
+|| *Response* || || || || || || || || ||
+
