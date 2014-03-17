@@ -4,15 +4,36 @@
 
 http://us.playstation.com/ps3/accessories/playstation-move-sharp-shooter-ps3.html
 
-The Move controller and the Sharp Shooter attachment communicate using the [http://en.wikipedia.org/wiki/I%C2%B2C I²C] interface, with the Move acting as _master node_ and a bus speed of 400 kbit/s (Fast Mode). The Sharp Shooter is plugged into the controller's [HardwareAndFirmware#Extension_Socket Extension Socket] (EXT) which provides the data interface and the power supply.
+For a detailed technical description of the Move's EXT interface see the wiki page on [ExtensionDevices extension devices].
+
+
+= Configuration data =
+
+{{{
+80 81 00 00 00 00 00 01 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+a0 02 01 01 02 a0 03 01 01 04 a0 04 01 01 03 a0
+05 01 01 05 a0 06 01 01 01 a0 07 01 04 2b 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+}}}
+
+For an interpretation of this data see the section about [ExtensionDevices#Initialization_and_configuration initialization and configuration] of exension devices.
+
 
 = Protocol =
 
-The Sharp Shooter uses the slave address `0xA0` – the read/write bit is included as LSB, so the read address is `0xA1` and the write address is `0xA0`. The Move sends single-byte queries (`Q`) to this address and receives single-byte responses (`R`) that encode the Sharp Shooter's current button states. The Move sends 6 of these queries in a repeating pattern:
-
-{{{
-[Q 0x02] [R 0x??], [Q 0x03] [R 0x??], ..., [Q 0x07] [R 0x??], [Q 0x02] [R 0x??], [Q 0x03] [R 0x??], ...
-}}}
+The Sharp Shooter uses the slave address `0xA0` – the read/write bit is included as LSB, so the read address is `0xA1` and the write address is `0xA0`. The Move sends single-byte feature queries to this address and receives single-byte responses that encode the Sharp Shooter's current button states. The Move sends 6 of these queries in a repeating pattern (the overall sequence repeating approximately every 11–13 ms).
 
 The default responses are `0x00`. But depending on which Sharp Shooter buttons are currently pressed, certain bits in the responses are set:
 
@@ -59,28 +80,7 @@ Pressing the _Triangle_ or the _Square_ button has the same effect as pressing t
 
 = Hardware =
 
-The Sharp Shooter is connected to the controller via the [HardwareAndFirmware#Extension_Socket Extension Socket] on the Connector Board. Interestingly, it uses a 6-pin plug, so the socket's first and last pin are not used.
-
-<table align="center">
-<tr>
-    <td width="360"><img src="http://wiki.moveonpc.googlecode.com/git/sharpshooter_disassembled.jpg" /></td>
-    <td width="360"><img src="http://wiki.moveonpc.googlecode.com/git/sharpshooter_extension_plug.jpg" /></td>
-</tr>
-<tr>
-    <td>Disassembled Sharp Shooter</td>
-    <td>Sharp Shooter's EXT Plug (with pins subsequently labeled)</td>
-</tr>
-</table>
-
-|| *[HardwareAndFirmware#Extension_Socket EXT pin (J15 in schematic)]* || *Sharp Shooter pin* || *Function on Sharp Shooter board* ||
-|| 1 || — || — ||
-|| 2 || 1 || VCC (3.2 V) ||
-|| 3 || 2 || GND (signals the Move that an EXT device was plugged in/out) ||
-|| 4 || 3 || _unknown_ ||
-|| 5 || 4 || I²C Clock (SCL) ||
-|| 6 || 5 || I²C Data (SDA) ||
-|| 7 || 6 || GND ||
-|| 8 || — || — ||
+For the EXT interface's pinout and description see [ExtensionDevices#Hardware].
 
 <table align="center">
 <tr>
