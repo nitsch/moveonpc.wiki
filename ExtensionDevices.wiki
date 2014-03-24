@@ -7,7 +7,7 @@ The Move features an [HardwareAndFirmware#Extension_Socket Extension Socket] (EX
 These are the known official extension devices for the Move:
 
  * [SharpShooter Sharp Shooter]
- * [http://us.playstation.com/ps3/accessories/playstation-move-racing-wheel-ps3.html Racing Wheel]
+ * [RacingWheel Racing Wheel]
 
 
 = Hardware =
