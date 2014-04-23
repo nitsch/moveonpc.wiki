@@ -55,7 +55,7 @@ In order to make the Sharp Shooter's button state available via Bluetooth, these
 
 == Detecting the device ==
 
-Plugging the Sharp Shooter into the EXT socket sets bit `0x10` at [InputReport#Buttons_3_(PS,_Move,_T) offset 0x04]. Unplugging clears it again.
+Plugging the Sharp Shooter into the EXT socket sets bit `0x10` at [InputReport#Buttons_3_(PS,_Move,_T)_and_EXT offset 0x04]. Unplugging clears it again.
 
 == Weapon selection ==
 
@@ -67,7 +67,7 @@ Pressing the _Reload_ button sets bit `0x80` at [InputReport#External_device_dat
 
 == Move button ==
 
-Pressing the _Move_ button has the same effect as pressing the [InputReport#Buttons_3_(PS,_Move,_T) Move controller's Move button], i.e. both sources cannot be distinguished.
+Pressing the _Move_ button has the same effect as pressing the [InputReport#Buttons_3_(PS,_Move,_T)_and_EXT Move controller's Move button], i.e. both sources cannot be distinguished.
 
 == Trigger ==
 
