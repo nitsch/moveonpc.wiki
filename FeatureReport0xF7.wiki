@@ -5,8 +5,8 @@
 || 0x01 || battery OSD status (same as [InputReport#Battery_level battery level in Input Report]) ||
 || 0x02 || lower byte of battery voltage (as measured by the ADC) ||
 || 0x03 || higher byte of battery voltage (as measured by the ADC) ||
-|| 0x04 || lower byte of _unknown value_ ||
-|| 0x05 || higher byte of _unknown value_ ||
+|| 0x04 || lower byte of [InputReport#Temperature temperature value] (raw ADC value plus adjustable offset) ||
+|| 0x05 || higher byte of [InputReport#Temperature temperature value] (raw ADC value plus adjustable offset) ||
 || 0x06 || `0x00` if output pin `PC12` is set, `0x01` otherwise ||
 || 0x07 || `0x01` if input pin `PC10` is set, `0x02` if input pin `PC11` is set, `0x03` if both are set, `0x00` otherwise ||
 || 0x08 || always `0x00` ||
