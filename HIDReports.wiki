@@ -9,7 +9,7 @@
  * BT Feature report 0x10: [CalibrationData Calibration data]
  * BT Feature report 0x11
  * BT Feature report 0xA1: "Response" in [Authentication authentication scheme with the PS3]
- * BT Feature report 0xE0: external device access control (EXT connector)
+ * BT Feature report 0xE0: [FeatureReport0xE0 external device access control] (EXT connector)
  * USB/BT Feature report 0xF1: read access to 1024 bytes of internal Flash memory (containing things such as the controller's [CalibrationData calibration data])
  * BT Feature report 0xF7: [FeatureReport0xF7 miscellaneous debug data]
  * BT Feature report 0xF8
@@ -22,7 +22,7 @@
  * BT Feature report 0x03: [FeatureReport0x03 PWM frequency] used for driving the sphere's color LEDs
  * USB Feature report 0x05: Bluetooth master address
  * BT Feature report 0xA0: "Challenge" in [Authentication authentication scheme with the PS3]
- * BT Feature report 0xE0: external device access control (EXT connector)
+ * BT Feature report 0xE0: [FeatureReport0xE0 external device access control] (EXT connector)
  * USB/BT Feature report 0xF1: write access to 1024 bytes of internal Flash memory (containing things such as the controller's [CalibrationData calibration data])
  * USB Feature report 0xF2: [WriteFeatureReport0xF2 Controller's operation mode]
  * USB Feature report 0xFA: Sphere color (keeps glowing without need to refresh)
