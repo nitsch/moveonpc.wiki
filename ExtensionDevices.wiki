@@ -64,17 +64,19 @@ After enabling the EXT interface, the Move will perform some sort of reset seque
 
 The Move requests 256 bytes from feature `0x00` of the extension device which must answer to slave address `0xA0` – the read/write bit is included as LSB in this notation, so the read address is `0xA1` and the write address is `0xA0`.
 
-These 256 bytes of data allow the extension device to configure the Move. The data is organized in 3 blocks:
+These 256 bytes of data allow the extension device to configure the Move. It can also be retrieved by the host (the PS3, for example) by using [FeatureReport0xE0 Feature Report 0xE0]. The data is organized in 3 blocks:
 
 || *Byte offset* || *Name* || *Description* ||
-|| 0x00 || _ExtInfo_ || _unknown_ ||
+|| 0x00 || _ExtInfo_ || extension device ID, remaining data _unknown_ ||
 || 0x40 || _ExtOut_ || config data for receiving from the Move ||
 || 0xA0 || _ExtIn_ || config data for sending to the Move ||
 
 
 === ExtInfo ===
 
-This part of the configuration does not seem to influence the following exchange of data between Move and extension device (see next sections) at all. No resulting changes could be observed when manipulating the data in our experiments. Sharp Shooter and Racing Wheel only set 3 of the 64 Bytes in this block to non-zero values. Chances are that this data is just passed to the host (the PS3) on request (i.e. some HID Feature Report) and serves as some means of identification for the different extension devices. Using a list of known IDs, the PS3 could then determine which extension device exactly is currently connected.
+This part of the configuration does not seem to influence the following exchange of data between Move and extension device (see next sections) at all. No resulting changes could be observed when manipulating the data in our experiments.
+
+The first two bytes form a device ID which allows the host (the PS3) to identify the different extension devices. Using a list of known IDs, the host can determine which extension device exactly is currently connected. The Move itself does not check this ID.
 
 
 === ExtOut ===
