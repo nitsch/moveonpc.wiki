@@ -18,9 +18,10 @@
 
 == Writable reports ==
 
- * BT Output report 0x02: Sphere color and rumble
+ * BT Output report 0x02: Sphere color and rumble, expects a 49 byte buffer (inluding Report ID)
  * BT Feature report 0x03: [FeatureReport0x03 PWM frequency] used for driving the sphere's color LEDs
  * USB Feature report 0x05: Bluetooth master address
+ * BT Output report 0x06: Same as Output report 0x02, but expects a 9 byte buffer (inluding Report ID)
  * BT Feature report 0xA0: "Challenge" in [Authentication authentication scheme with the PS3]
  * BT Feature report 0xE0: [FeatureReport0xE0 external device access control] (EXT connector)
  * USB/BT Feature report 0xF1: write access to 1024 bytes of internal Flash memory (containing things such as the controller's [CalibrationData calibration data])
