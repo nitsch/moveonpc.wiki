@@ -12,6 +12,7 @@ Retrieving data from an extension device requires two steps: sending report 0xE0
 || 0x02 || 1 || Target extension device's I²C slave address ||
 || 0x03 || 1 || Offset ||
 || 0x04 || 1 || Length ||
+|| 0x05 || 44 || _unused_ (set it to zeros) ||
 
 Setting the _Mode selector_ != 0 sets up a read operation of _Length_ bytes starting at _Offset_ in the 256 bytes of the [ExtensionDevices#Initialization_and_configuration extension device's config data]. The I²C slave address for Sony's official extension devices is always `0xA0`.
 
