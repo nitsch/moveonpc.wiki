@@ -56,10 +56,10 @@ The descriptions in this section assume that you are familiar with I²C. The fol
 After enabling the EXT interface, the Move will perform some sort of reset sequence on the I²C bus: it will toggle SCL a couple of times at relatively low speed while SDA is HIGH, thus issuing several Stop Conditions. After a short delay, the actual I²C communication starts at full speed:
 
 {{{
-[ S ][ SLA+W ][ Data ][ A ][ Rs ][ SLA+R ][ A ][ Data ... ][ A ][ Data ][ A̅ ][ P ]
-        0xA0    0x00                0xA1       |      255 ×      8 bits     |
-                                               | (8 bits + ACK)             |
-                                               |    device's config data    |
+[ S ][ SLA+W ][ A ][ Data ][ A ][ Rs ][ SLA+R ][ A ][ Data ... ][ A ][ Data ][ A̅ ][ P ]
+        0xA0         0x00                0xA1       |      255 ×      8 bits     |
+                                                    | (8 bits + ACK)             |
+                                                    |    device's config data    |
 }}}
 
 The Move requests 256 bytes from feature `0x00` of the extension device which must answer to slave address `0xA0` – the read/write bit is included as LSB in this notation, so the read address is `0xA1` and the write address is `0xA0`.
@@ -154,10 +154,10 @@ The Move then enters polling mode where it periodically requests the features sp
 I²C communication for a single feature request looks as follows (with N as _dataLen_, i.e. the number of bytes to report back):
 
 {{{
-[ S ][ SLA+W ][ Data ][ A ][ Rs ][ SLA+R ][ A ][ Data ... ][ A ][ Data ][ A̅ ][ P ]
-               8 bits                          |      N-1 ×      8 bits     |
-             Feature ID                        | (8 bits + ACK)             |
-                                               |    device's feature data   |
+[ S ][ SLA+W ][ A ][ Data ][ A ][ Rs ][ SLA+R ][ A ][ Data ... ][ A ][ Data ][ A̅ ][ P ]
+                    8 bits                          |      N-1 ×      8 bits     |
+                  Feature ID                        | (8 bits + ACK)             |
+                                                    |    device's feature data   |
 }}}
 
 The list of features is processed in the order in which they appeared in the _ExtIn_ config.
