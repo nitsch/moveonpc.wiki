@@ -16,8 +16,8 @@ An extension device is connected to the Move via the [[HardwareAndFirmware#user-
 
 <table align="center">
 <tr>
-    <td><img src="http://wiki.moveonpc.googlecode.com/git/extension_port.jpg" /></td>
-    <td width="360"><img src="http://wiki.moveonpc.googlecode.com/git/sharpshooter_extension_plug.jpg" /></td>
+    <td><img src="extension_port.jpg" /></td>
+    <td width="360"><img src="sharpshooter_extension_plug.jpg" /></td>
 </tr>
 <tr>
     <td>Move's EXT Port (with pins subsequently labeled)</td>
