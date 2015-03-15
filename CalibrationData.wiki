@@ -169,7 +169,7 @@ The bias must be compensated by the orientation algorithm, it's probably not par
 
 === Unknown vector 1 at 0x5E ===
 
-This is a vector, each element coded in float32 like this: http://en.wikipedia.org/wiki/Single_precision_floating-point_format
+This is a vector, each element coded in float32 like this: https://en.wikipedia.org/wiki/Single_precision_floating-point_format
 
 The order is probably in X-Z-Y, as anywhere else.
 

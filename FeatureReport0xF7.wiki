@@ -4,15 +4,15 @@
 |-
 | 0x00 || HID Report ID (always 0xF7)
 |-
-| 0x01 || battery OSD status (same as [[InputReport#Battery_level|battery level in Input Report]])
+| 0x01 || battery OSD status (same as [[InputReport#user-content-Battery_level|battery level in Input Report]])
 |-
 | 0x02 || lower byte of battery voltage (as measured by the ADC)
 |-
 | 0x03 || higher byte of battery voltage (as measured by the ADC)
 |-
-| 0x04 || lower byte of [[InputReport#Temperature|temperature value]] (raw ADC value plus adjustable offset)
+| 0x04 || lower byte of [[InputReport#user-content-Temperature|temperature value]] (raw ADC value plus adjustable offset)
 |-
-| 0x05 || higher byte of [[InputReport#Temperature|temperature value]] (raw ADC value plus adjustable offset)
+| 0x05 || higher byte of [[InputReport#user-content-Temperature|temperature value]] (raw ADC value plus adjustable offset)
 |-
 | 0x06 || <tt>0x00</tt> if output pin <tt>PC12</tt> is set, <tt>0x01</tt> otherwise
 |-

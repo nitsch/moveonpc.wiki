@@ -2,7 +2,7 @@ __NOTOC__
 
 == Introduction ==
 
-The Move features an [[HardwareAndFirmware#Extension_Socket|Extension Socket]] (EXT) which allows additional devices to be connected and communicate with the Move using the [http://en.wikipedia.org/wiki/I%C2%B2C I²C] interface, with the Move acting as ''master node'' and a bus speed of 400 kbit/s (Fast Mode). This socket also acts as power supply for the extension device.
+The Move features an [[HardwareAndFirmware#user-content-Extension_Socket|Extension Socket]] (EXT) which allows additional devices to be connected and communicate with the Move using the [https://en.wikipedia.org/wiki/I%C2%B2C I²C] interface, with the Move acting as ''master node'' and a bus speed of 400 kbit/s (Fast Mode). This socket also acts as power supply for the extension device.
 
 These are the known official extension devices for the Move:
 
@@ -12,7 +12,7 @@ These are the known official extension devices for the Move:
 
 == Hardware ==
 
-An extension device is connected to the Move via the [[HardwareAndFirmware#Extension_Socket|Extension Socket]] on the Connector Board. Interestingly, the official extension devices use a 6-pin plug, so the socket's first and last pin are not used.
+An extension device is connected to the Move via the [[HardwareAndFirmware#user-content-Extension_Socket|Extension Socket]] on the Connector Board. Interestingly, the official extension devices use a 6-pin plug, so the socket's first and last pin are not used.
 
 <table align="center">
 <tr>
@@ -26,7 +26,7 @@ An extension device is connected to the Move via the [[HardwareAndFirmware#Exten
 </table>
 
 {|
-! [[HardwareAndFirmware#Extension_Socket|Move's EXT pin (J15 in schematic)]]
+! [[HardwareAndFirmware#user-content-Extension_Socket|Move's EXT pin (J15 in schematic)]]
 ! Device's EXT pin
 ! Function
 |-
