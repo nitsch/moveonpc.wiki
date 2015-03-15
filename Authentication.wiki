@@ -8,5 +8,5 @@ The PS3 is using an authentication system to identify legit Move controllers. It
 
 A few seconds after BT connection is established, the PS3 sends 34 random bytes in Feature report <tt>0xA0</tt> as challenge to the Move. A couple of seconds later, it reads back the 22 byte response in Feature report <tt>0xA1</tt>. If the Move did not answer correctly, the PS3 closes the connection and reports error 8012170C. Note that there seems to be only one correct response to each challenge. All legit Move controllers will give the same answer if queried with an identical challenge.
 
-This authentication process appears to be implemented directly in the BT module since communication between the STM32 and the BT module does not contain any trace it.
+This authentication process appears to be implemented directly in the BT module since communication between the STM32 and the BT module does not contain any trace of it.
 
