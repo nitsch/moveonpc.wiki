@@ -49,13 +49,13 @@ The default responses are <tt>0x00</tt>. But depending on which Sharp Shooter bu
 |-
 | '''Query'''    || <tt>0x02</tt> || <tt>0x03</tt> || <tt>0x04</tt> || <tt>0x05</tt> || <tt>0x06</tt> || <tt>0x07</tt> ||
 |-
-| '''Response''' || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || <tt>0x01</tt> || ''Weapon 1'' selected ||
+| '''Response''' || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || <tt>0x01</tt> || ''Weapon 1'' selected
 |-
 | '''Response''' || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || <tt>0x02</tt> || ''Weapon 2'' selected
 |-
 | '''Response''' || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || <tt>0x04</tt> || ''Weapon 3'' selected
 |-
-| '''Response''' || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || <tt>0x80</tt> || ''Reload'' button pressed ||
+| '''Response''' || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || <tt>0x80</tt> || ''Reload'' button pressed
 |-
 | '''Response''' || <tt>0x08</tt> || &nbsp; || <tt>0x40</tt> || &nbsp; || &nbsp; || &nbsp; || ''Move'' button pressed
 |-
