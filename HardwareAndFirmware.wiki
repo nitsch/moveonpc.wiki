@@ -44,9 +44,9 @@ In USB DFU mode, the Move will no longer identify as "Motion Controller" USB dev
 
 Unfortunately, the MCU's vendor, STMicroelectronics, implemented its own flavour of the DFU protocol (called !DfuSe) which breaks compatibility with the DFU standard. Luckily, this extended DFU is documented by ST and we even have an open-source tool which speaks DfuSe: [http://dfu-util.sourceforge.net/ dfu-util].
 
-Older versions of `dfu-util` were not yet able to handle DfuSe, but I tried the recent version 0.7 and that works like a charm.
+Older versions of <tt>dfu-util</tt> were not yet able to handle DfuSe, but I tried the recent version 0.7 and that works like a charm.
 
-Saving the Move's 128 kB Flash memory to file `move.bin` on your computer:
+Saving the Move's 128 kB Flash memory to file <tt>move.bin</tt> on your computer:
 
 <pre>
 dfu-util -d 054c:04dc -U move.bin -a 0 -s 0x08000000:131072

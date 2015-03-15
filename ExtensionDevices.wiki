@@ -83,7 +83,7 @@ After enabling the EXT interface, the Move will perform some sort of reset seque
                                                     |    device's config data    |
 </pre>
 
-The Move requests 256 bytes from feature <tt>0x00</tt> of the extension device which must answer to slave address <tt>0xA0</tt> – the read/write bit is included as LSB in this notation, so the read address is `0xA1` and the write address is <tt>0xA0</tt>.
+The Move requests 256 bytes from feature <tt>0x00</tt> of the extension device which must answer to slave address <tt>0xA0</tt> – the read/write bit is included as LSB in this notation, so the read address is <tt>0xA1</tt> and the write address is <tt>0xA0</tt>.
 
 These 256 bytes of data allow the extension device to configure the Move. It can also be retrieved by the host (the PS3, for example) by using [[FeatureReport0xE0|Feature Report 0xE0]]. The data is organized in 3 blocks:
 
@@ -127,7 +127,7 @@ The ''ExtOut'' block is a list of variable-length descriptor items, each item co
 | 0x03 || ''data'' || ''dataLen'' number of bytes
 |}
 
-The byte following the last descriptor item must be set to `0x00` so that the Move knows where to stop reading.
+The byte following the last descriptor item must be set to <tt>0x00</tt> so that the Move knows where to stop reading.
 
 The ''slaveAddr'' field tells the Move which slave on the I²C bus to send the data to. The Move expects an 8-bit address, i.e. the LSB is assumed to be the read/write bit and should be set to <tt>0</tt>.
 
