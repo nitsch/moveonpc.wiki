@@ -2,17 +2,17 @@ __NOTOC__
 
 == Introduction ==
 
-The Move features an [[HardwareAndFirmware#user-content-Extension_Socket|Extension Socket]] (EXT) which allows additional devices to be connected and communicate with the Move using the [https://en.wikipedia.org/wiki/I%C2%B2C I²C] interface, with the Move acting as ''master node'' and a bus speed of 400 kbit/s (Fast Mode). This socket also acts as power supply for the extension device.
+The Move features an [[Hardware and firmware#user-content-Extension_Socket|Extension Socket]] (EXT) which allows additional devices to be connected and communicate with the Move using the [https://en.wikipedia.org/wiki/I%C2%B2C I²C] interface, with the Move acting as ''master node'' and a bus speed of 400 kbit/s (Fast Mode). This socket also acts as power supply for the extension device.
 
 These are the known official extension devices for the Move:
 
-* [[SharpShooter|Sharp Shooter]]
-* [[RacingWheel|Racing Wheel]]
+* [[Sharp Shooter]]
+* [[Racing Wheel]]
 
 
 == Hardware ==
 
-An extension device is connected to the Move via the [[HardwareAndFirmware#user-content-Extension_Socket|Extension Socket]] on the Connector Board. Interestingly, the official extension devices use a 6-pin plug, so the socket's first and last pin are not used.
+An extension device is connected to the Move via the [[Hardware and firmware#user-content-Extension_Socket|Extension Socket]] on the Connector Board. Interestingly, the official extension devices use a 6-pin plug, so the socket's first and last pin are not used.
 
 <table align="center">
 <tr>
@@ -26,7 +26,7 @@ An extension device is connected to the Move via the [[HardwareAndFirmware#user-
 </table>
 
 {|
-! [[HardwareAndFirmware#user-content-Extension_Socket|Move's EXT pin (J15 in schematic)]]
+! [[Hardware and firmware#user-content-Extension_Socket|Move's EXT pin (J15 in schematic)]]
 ! Device's EXT pin
 ! Function
 |-
@@ -85,7 +85,7 @@ After enabling the EXT interface, the Move will perform some sort of reset seque
 
 The Move requests 256 bytes from feature <tt>0x00</tt> of the extension device which must answer to slave address <tt>0xA0</tt> – the read/write bit is included as LSB in this notation, so the read address is <tt>0xA1</tt> and the write address is <tt>0xA0</tt>.
 
-These 256 bytes of data allow the extension device to configure the Move. It can also be retrieved by the host (the PS3, for example) by using [[FeatureReport0xE0|Feature Report 0xE0]]. The data is organized in 3 blocks:
+These 256 bytes of data allow the extension device to configure the Move. It can also be retrieved by the host (the PS3, for example) by using [[Feature report 0xE0|Feature Report 0xE0]]. The data is organized in 3 blocks:
 
 {|
 ! Byte offset
@@ -142,7 +142,7 @@ The ''data'' field contains ''dataLen'' number of bytes which the Move should se
 
 This part of the configuration tells the Move which data to request from the extension device and what to do with it.
 
-In order to make the extension device's feature data (e.g. the Sharp Shooter's button states) available via Bluetooth, these values are later mapped to specific positions in the Move controller's [[InputReport|Input Report]]. In the ''ExtIn'' config data the extension device announces a list of its available features and the associated mappings.
+In order to make the extension device's feature data (e.g. the Sharp Shooter's button states) available via Bluetooth, these values are later mapped to specific positions in the Move controller's [[Input report]]. In the ''ExtIn'' config data the extension device announces a list of its available features and the associated mappings.
 
 The ''ExtIn'' block is an array of descriptor items, each item having a fixed size of 5 bytes:
 
@@ -187,7 +187,7 @@ The ''mergeMode'' field sets the operator used for merging the feature data with
 | <tt>0x04</tt> || COPY (overwrites existing value)
 |}
 
-The byte offset given by ''dstOffset'' is relative to the '''second''' byte in the Move's [[InputReport|Input Report]]. Since the first byte always contains the fixed Report ID, writable data starts at the second byte. The Input Report buffer size limits valid offsets to the range <tt>0</tt> ≤ ''dstOffset'' ≤ <tt>0x2F</tt>.
+The byte offset given by ''dstOffset'' is relative to the '''second''' byte in the Move's [[Input report]]. Since the first byte always contains the fixed Report ID, writable data starts at the second byte. The Input Report buffer size limits valid offsets to the range <tt>0</tt> ≤ ''dstOffset'' ≤ <tt>0x2F</tt>.
 
 
 === Sending data ===
@@ -202,7 +202,7 @@ Think of something that needs to be woken up or configured once before it starts
 
 === Reading feature data ===
 
-The Move then enters polling mode where it periodically requests the features specified in the ''ExtIn'' config from the extension device. It reads back the responses and merges them into its own [[InputReport|Input Report]] as detailed in the ''ExtIn'' section above. 
+The Move then enters polling mode where it periodically requests the features specified in the ''ExtIn'' config from the extension device. It reads back the responses and merges them into its own [[Input report]] as detailed in the ''ExtIn'' section above. 
 
 I²C communication for a single feature request looks as follows (with N as ''dataLen'', i.e. the number of bytes to report back):
 

@@ -110,12 +110,12 @@ The lower nibble of this byte indicates where to put this report in the reassemb
 
 === Temperature header (?) ===
 
-These fields act as some kind of header for other data. Effectively, only 12 bits are used and also the values look like the temperature as seen in the [[InputReport|Input report]]. So, this seems to indicate the temperature at which the following values were determined. This would also make sense since the internal sensors will change bias or gain depending on temperature.
+These fields act as some kind of header for other data. Effectively, only 12 bits are used and also the values look like the temperature as seen in the [[Input report]]. So, this seems to indicate the temperature at which the following values were determined. This would also make sense since the internal sensors will change bias or gain depending on temperature.
 
 
 === Accelerometer, orientation #n ===
 
-Starting at offset 0x04, there are accelerometer values for 6 different orientations. (6-point tumble test, read more: http://www.gcdataconcepts.com/calibration.html) Order of the axes is X-Z-Y  for each orientation (see the [[InputReport|Input report]] to decode). From these values alone the bias vector and the gain matrix can be calculated with a multidimensional optimization algorithm, e.g. the downhill simplex algorithm.
+Starting at offset 0x04, there are accelerometer values for 6 different orientations. (6-point tumble test, read more: http://www.gcdataconcepts.com/calibration.html) Order of the axes is X-Z-Y  for each orientation (see the [[Input report]] to decode). From these values alone the bias vector and the gain matrix can be calculated with a multidimensional optimization algorithm, e.g. the downhill simplex algorithm.
 
 Do not confuse them with the maximum output these sensors can report (e.g. by violently shaking the controller)!
 

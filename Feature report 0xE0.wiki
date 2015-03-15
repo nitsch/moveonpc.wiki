@@ -1,4 +1,4 @@
-[[ExtensionDevices|Extension devices]] initially send [[ExtensionDevices#user-content-Initialization_and_configuration|config data]] which, among other things, contains a device ID for identifying the different possible extension devices. This feature lets you retrieve this data.
+[[Extension devices]] initially send [[Extension devices#user-content-Initialization_and_configuration|config data]] which, among other things, contains a device ID for identifying the different possible extension devices. This feature lets you retrieve this data.
 
 Retrieving data from an extension device requires two steps: sending report 0xE0 with the desired read configuration, and then reading report 0xE0 to get the actual data.
 
@@ -22,7 +22,7 @@ Retrieving data from an extension device requires two steps: sending report 0xE0
 | 0x05 || 44 || ''unused'' (set it to zeros)
 |}
 
-Setting the ''Mode selector'' != 0 sets up a read operation of ''Length'' bytes starting at ''Offset'' in the 256 bytes of the [[ExtensionDevices#user-content-Initialization_and_configuration|extension device's config data]]. The I²C slave address for Sony's official extension devices is always <tt>0xA0</tt>.
+Setting the ''Mode selector'' != 0 sets up a read operation of ''Length'' bytes starting at ''Offset'' in the 256 bytes of the [[Extension devices#user-content-Initialization_and_configuration|extension device's config data]]. The I²C slave address for Sony's official extension devices is always <tt>0xA0</tt>.
 
 Since the data buffer in the read result (see next section) is limited to 40 bytes, it does not make any sense to specify ''Length'' > 40. If you do, it will internally be limited to 40.
 

@@ -4,7 +4,7 @@ __NOTOC__
 
 http://us.playstation.com/ps3/accessories/playstation-move-racing-wheel-ps3.html
 
-For a detailed technical description of the Move's EXT interface see the wiki page on [[ExtensionDevices|extension devices]].
+For a detailed technical description of the Move's EXT interface see the wiki page on [[Extension devices|extension devices]].
 
 
 == Configuration data ==
@@ -28,7 +28,7 @@ a0 02 01 01 00 a0 03 01 01 01 a0 04 01 04 2b a0
 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 </pre>
 
-For an interpretation of this data see the section about [[ExtensionDevices#Initialization_and_configuration|initialization and configuration]] of exension devices.
+For an interpretation of this data see the section about [[Extension devices#Initialization_and_configuration|initialization and configuration]] of exension devices.
 
 
 == Protocol ==
@@ -88,39 +88,39 @@ The default responses are <tt>0x00</tt>, with the exception of query <tt>0x07</t
 
 == Accessing the values ==
 
-In order to make the Racing Wheel's button state available via Bluetooth, these values are mapped to specific positions in the Move controller's [[InputReport|Input Report]]. The following offsets are referring to the Input Report.
+In order to make the Racing Wheel's button state available via Bluetooth, these values are mapped to specific positions in the Move controller's [[Input report]]. The following offsets are referring to the Input Report.
 
 === Detecting the device ===
 
-Plugging the Racing Wheel into the EXT socket sets bit <tt>0x10</tt> at [[InputReport#user-content-Buttons_3_PS_Move_T_and_EXT|offset 0x04]]. Unplugging clears it again.
+Plugging the Racing Wheel into the EXT socket sets bit <tt>0x10</tt> at [[Input report#user-content-Buttons_3_PS_Move_T_and_EXT|offset 0x04]]. Unplugging clears it again.
 
 === Start/Select ===
 
-Pressing the ''Start'' or the ''Select'' button has the same effect as pressing the [[InputReport#user-content-Buttons_1_Start_Select|Move controller's corresponding button]], i.e. both sources cannot be distinguished.
+Pressing the ''Start'' or the ''Select'' button has the same effect as pressing the [[Input report#user-content-Buttons_1_Start_Select|Move controller's corresponding button]], i.e. both sources cannot be distinguished.
 
 === D-Pad ===
 
-Pressing the directional buttons sets bits at [[InputReport#user-content-Buttons_1_Start_Select|offset 0x01]] using the same bit mask as in the I²C communication (see table above).
+Pressing the directional buttons sets bits at [[Input report#user-content-Buttons_1_Start_Select|offset 0x01]] using the same bit mask as in the I²C communication (see table above).
 
 === L1/R1 buttons ===
 
-Pressing the ''L1'' or ''R1'' button sets bits at [[InputReport#user-content-Buttons_2_X_Square_Circle_Triangle|offset 0x02]] using the same bit mask as in the I²C communication (see table above).
+Pressing the ''L1'' or ''R1'' button sets bits at [[Input report#user-content-Buttons_2_X_Square_Circle_Triangle|offset 0x02]] using the same bit mask as in the I²C communication (see table above).
 
 === Symbol buttons ===
 
-Pressing the ''Triangle'', ''Circle'', ''X'' or ''Square'' button has the same effect as pressing the [[InputReport#user-content-Buttons_2_X_Square_Circle_Triangle|Move controller's corresponding button]], i.e. both sources cannot be distinguished.
+Pressing the ''Triangle'', ''Circle'', ''X'' or ''Square'' button has the same effect as pressing the [[Input report#user-content-Buttons_2_X_Square_Circle_Triangle|Move controller's corresponding button]], i.e. both sources cannot be distinguished.
 
 === Throttle ===
 
-The position of the analog ''Throttle'' grip is mapped to [[InputReport#user-content-External_device_data|offset 0x2C]]. Values range from <tt>0x00</tt> (not pressed) to <tt>0xFF</tt> (fully depressed).
+The position of the analog ''Throttle'' grip is mapped to [[Input report#user-content-External_device_data|offset 0x2C]]. Values range from <tt>0x00</tt> (not pressed) to <tt>0xFF</tt> (fully depressed).
 
 === L2/R2 buttons ===
 
-The position of the analog ''L2'' and ''R2'' buttons are mapped to [[InputReport#External_device_data|offset 0x2D]] and [[InputReport#user-content-External_device_data|offset 0x2E]], respectively. Values range from <tt>0x00</tt> (not pressed) to <tt>0xFF</tt> (fully depressed).
+The position of the analog ''L2'' and ''R2'' buttons are mapped to [[Input report#External_device_data|offset 0x2D]] and [[Input report#user-content-External_device_data|offset 0x2E]], respectively. Values range from <tt>0x00</tt> (not pressed) to <tt>0xFF</tt> (fully depressed).
 
 === Paddles ===
 
-Pressing the ''Left Paddle'' or ''Right Paddle'' sets bits at [[InputReport#user-content-External_device_data|offset 0x2F]] using the same bit mask as in the I²C communication (see table above).
+Pressing the ''Left Paddle'' or ''Right Paddle'' sets bits at [[Input report#user-content-External_device_data|offset 0x2F]] using the same bit mask as in the I²C communication (see table above).
 
 
 

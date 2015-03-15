@@ -4,7 +4,7 @@ __NOTOC__
 
 === Extension Socket ===
 
-On its bottom side, the Move controller features an 8-pin extension socket (labeled ''EXT'' on the plastic casing) which allows external devices such as the [[SharpShooter|Sharp Shooter]] to be connected to the controller. The socket is mounted on a small separate board that is connected to the main board by a 9-pin flat ribbon cable.
+On its bottom side, the Move controller features an 8-pin extension socket (labeled ''EXT'' on the plastic casing) which allows external devices such as the [[Sharp Shooter]] to be connected to the controller. The socket is mounted on a small separate board that is connected to the main board by a 9-pin flat ribbon cable.
 
 <table align="center">
 <tr>
@@ -30,11 +30,11 @@ For some reason, Sony chose not to lock access to the Move's firmware. You can e
 
 === Enabling USB DFU mode ===
 
-There are two ways to enabled USB DFU mode. Either use the [[WriteFeatureReport0xF2|writable USB/BT Feature report 0xF2]] or, if you enjoy tinkering with hardware, do the following:
+There are two ways to enabled USB DFU mode. Either use the [[Feature report 0xF2|writable USB/BT Feature report 0xF2]] or, if you enjoy tinkering with hardware, do the following:
 
 '''Warning''': This can break your controller if you short the wrong pins or something. Stick with the USB/BT approach if you want to play it safe. You have been warned!
 
-Tie the [[HardwareAndFirmware#user-content-Extension_Socket|EXT port's]] pins 5 and 6 to GND, press and hold the PS button, and then reset the Move using the small Reset button on the backside of the controller. The easiest way to achieve the first part, is to use a thin paper clip or something similar that fits into the Move's EXT port. The socket's shield is connected to GND, so you can use the paper clip to connect pins 5 and 6 with it. Be sure not to short any other pins though! Use another paper clip or a sharp pen for pressing the Reset button.
+Tie the [[Hardware and firmware#user-content-Extension_Socket|EXT port's]] pins 5 and 6 to GND, press and hold the PS button, and then reset the Move using the small Reset button on the backside of the controller. The easiest way to achieve the first part, is to use a thin paper clip or something similar that fits into the Move's EXT port. The socket's shield is connected to GND, so you can use the paper clip to connect pins 5 and 6 with it. Be sure not to short any other pins though! Use another paper clip or a sharp pen for pressing the Reset button.
 
 Once the little red LED near the Move's USB socket starts flashing in an unfamiliar way, you are done. You can then remove the paper clip from the EXT port and release the PS button.
 
