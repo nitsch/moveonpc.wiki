@@ -1,0 +1,18 @@
+'''[[Hardware and Firmware]]'''
+
+'''[[Extension devices]]'''
+
+* [[Racing Wheel]]
+* [[Sharp Shooter]]
+
+<p>'''[[HID reports]]'''</p>
+
+* [[Input report]]
+* [[Navigation Input report]]
+* [[Authentication]]
+* [[Calibration data]]
+* [[Feature report 0x03]]
+* [[Feature report 0xE0]]
+* [[Feature report 0xF2]]
+* [[Feature report 0xF7]]
+
