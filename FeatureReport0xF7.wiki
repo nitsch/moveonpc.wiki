@@ -1,28 +1,48 @@
-#summary Description of HID Feature Report 0xF7
+{|
+! Byte offset
+! Description
+|-
+| 0x00 || HID Report ID (always 0xF7)
+|-
+| 0x01 || battery OSD status (same as [[InputReport#Battery_level|battery level in Input Report]])
+|-
+| 0x02 || lower byte of battery voltage (as measured by the ADC)
+|-
+| 0x03 || higher byte of battery voltage (as measured by the ADC)
+|-
+| 0x04 || lower byte of [[InputReport#Temperature|temperature value]] (raw ADC value plus adjustable offset)
+|-
+| 0x05 || higher byte of [[InputReport#Temperature|temperature value]] (raw ADC value plus adjustable offset)
+|-
+| 0x06 || <tt>0x00</tt> if output pin <tt>PC12</tt> is set, <tt>0x01</tt> otherwise
+|-
+| 0x07 || <tt>0x01</tt> if input pin <tt>PC10</tt> is set, <tt>0x02</tt> if input pin <tt>PC11</tt> is set, <tt>0x03</tt> if both are set, <tt>0x00</tt> otherwise
+|-
+| 0x08 || always <tt>0x00</tt>
+|-
+| 0x09 || always <tt>0x00</tt>
+|-
+| 0x0A || always <tt>0x00</tt>
+|-
+| 0x0B || always <tt>0x00</tt>
+|}
 
-|| *Byte offset* || *Description* ||
-|| 0x00 || HID Report ID (always 0xF7) ||
-|| 0x01 || battery OSD status (same as [InputReport#Battery_level battery level in Input Report]) ||
-|| 0x02 || lower byte of battery voltage (as measured by the ADC) ||
-|| 0x03 || higher byte of battery voltage (as measured by the ADC) ||
-|| 0x04 || lower byte of [InputReport#Temperature temperature value] (raw ADC value plus adjustable offset) ||
-|| 0x05 || higher byte of [InputReport#Temperature temperature value] (raw ADC value plus adjustable offset) ||
-|| 0x06 || `0x00` if output pin `PC12` is set, `0x01` otherwise ||
-|| 0x07 || `0x01` if input pin `PC10` is set, `0x02` if input pin `PC11` is set, `0x03` if both are set, `0x00` otherwise ||
-|| 0x08 || always `0x00` ||
-|| 0x09 || always `0x00` ||
-|| 0x0A || always `0x00` ||
-|| 0x0B || always `0x00` ||
+== bq24080 Li-Ion charger IC ==
 
-= bq24080 Li-Ion charger IC =
+The MCU's output pin <tt>PC12</tt> is connected to the ''charge enable'' input of the bq24080 Li-Ion charger IC. Pulling this input low enables charging the battery. Byte <tt>0x06</tt> in the Feature Report will thus be zero if no charging is in progress.
 
-The MCU's output pin `PC12` is connected to the _charge enable_ input of the bq24080 Li-Ion charger IC. Pulling this input low enables charging the battery. Byte `0x06` in the Feature Report will thus be zero if no charging is in progress.
+The MCU's input pins <tt>PC10</tt> and <tt>PC11</tt> are connected to the bq24080's charge status outputs. The following table translates the values in the Feature Report into the corresponding status:
 
-The MCU's input pins `PC10` and `PC11` are connected to the bq24080's charge status outputs. The following table translates the values in the Feature Report into the corresponding status:
-
-|| *Report's byte 0x07* || *Charge status* ||
-|| `0x00` || Precharge in progress ||
-|| `0x01` || Charge done ||
-|| `0x02` || Fast charge in progress ||
-|| `0x03` || Timer fault or sleep mode ||
+{|
+! Report's byte 0x07
+! Charge status
+|-
+| <tt>0x00</tt> || Precharge in progress
+|-
+| <tt>0x01</tt> || Charge done
+|-
+| <tt>0x02</tt> || Fast charge in progress
+|-
+| <tt>0x03</tt> || Timer fault or sleep mode
+|}
 

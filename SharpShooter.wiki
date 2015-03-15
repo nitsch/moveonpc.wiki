@@ -1,15 +1,15 @@
-#summary Description of the Sharp Shooter attachment
+__NOTOC__
 
-= Introduction =
+== Introduction ==
 
 http://us.playstation.com/ps3/accessories/playstation-move-sharp-shooter-ps3.html
 
-For a detailed technical description of the Move's EXT interface see the wiki page on [ExtensionDevices extension devices].
+For a detailed technical description of the Move's EXT interface see the wiki page on [[ExtensionDevices|extension devices]].
 
 
-= Configuration data =
+== Configuration data ==
 
-{{{
+<pre>
 80 81 00 00 00 00 00 01 00 00 00 00 00 00 00 00
 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
@@ -26,70 +26,87 @@ a0 02 01 01 02 a0 03 01 01 04 a0 04 01 01 03 a0
 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-}}}
+</pre>
 
-For an interpretation of this data see the section about [ExtensionDevices#Initialization_and_configuration initialization and configuration] of exension devices.
-
-
-= Protocol =
-
-The Sharp Shooter uses the slave address `0xA0` – the read/write bit is included as LSB, so the read address is `0xA1` and the write address is `0xA0`. The Move sends single-byte feature queries to this address and receives single-byte responses that encode the Sharp Shooter's current button states. The Move sends 6 of these queries in a repeating pattern (the overall sequence repeating approximately every 11–13 ms).
-
-The default responses are `0x00`. But depending on which Sharp Shooter buttons are currently pressed, certain bits in the responses are set:
-
-|| || || || || || || || *Sharp Shooter button state* ||
-|| *Query* || `0x02` || `0x03` || `0x04` || `0x05` || `0x06` || `0x07` || ||
-|| *Response* || || || || || || `0x01` || _Weapon 1_ selected ||
-|| *Response* || || || || || || `0x02` || _Weapon 2_ selected ||
-|| *Response* || || || || || || `0x04` || _Weapon 3_ selected ||
-|| *Response* || || || || || || `0x80` || _Reload_ button pressed ||
-|| *Response* || `0x08` || || `0x40` || || || || _Move_ button pressed ||
-|| *Response* || `0x10` || `0xFF` || `0x80` || `0xFF` || || `0x40` || _Trigger_ pressed ||
-|| *Response* || || || || || `0x10` || || _Triangle_ button pressed ||
-|| *Response* || || || || || `0x80` || || _Square_ button pressed ||
+For an interpretation of this data see the section about [[ExtensionDevices#Initialization_and_configuration|initialization and configuration]] of exension devices.
 
 
-= Accessing the values =
+== Protocol ==
 
-In order to make the Sharp Shooter's button state available via Bluetooth, these values are mapped to specific positions in the Move controller's [InputReport Input Report]. The following offsets are referring to the Input Report.
+The Sharp Shooter uses the slave address <tt>0xA0</tt> – the read/write bit is included as LSB, so the read address is <tt>0xA1</tt> and the write address is <tt>0xA0</tt>. The Move sends single-byte feature queries to this address and receives single-byte responses that encode the Sharp Shooter's current button states. The Move sends 6 of these queries in a repeating pattern (the overall sequence repeating approximately every 11–13 ms).
 
-Note that the Sharp Shooter's pump-action grip is connected to the Move's T button. See the _Trigger_ button's description below for more details.
+The default responses are <tt>0x00</tt>. But depending on which Sharp Shooter buttons are currently pressed, certain bits in the responses are set:
 
-== Detecting the device ==
+{|
+!
+!
+!
+!
+!
+!
+!
+! Sharp Shooter button state
+|-
+| '''Query'''    || <tt>0x02</tt> || <tt>0x03</tt> || <tt>0x04</tt> || <tt>0x05</tt> || <tt>0x06</tt> || <tt>0x07</tt> ||
+|-
+| '''Response''' || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || <tt>0x01</tt> || ''Weapon 1'' selected ||
+|-
+| '''Response''' || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || <tt>0x02</tt> || ''Weapon 2'' selected
+|-
+| '''Response''' || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || <tt>0x04</tt> || ''Weapon 3'' selected
+|-
+| '''Response''' || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || <tt>0x80</tt> || ''Reload'' button pressed ||
+|-
+| '''Response''' || <tt>0x08</tt> || &nbsp; || <tt>0x40</tt> || &nbsp; || &nbsp; || &nbsp; || ''Move'' button pressed
+|-
+| '''Response''' || <tt>0x10</tt> || <tt>0xFF</tt> || <tt>0x80</tt> || <tt>0xFF</tt> || &nbsp; || <tt>0x40</tt> || ''Trigger'' pressed
+|-
+| '''Response''' || &nbsp; || &nbsp; || &nbsp; || &nbsp; || <tt>0x10</tt> || &nbsp; || ''Triangle'' button pressed
+|-
+| '''Response''' || &nbsp; || &nbsp; || &nbsp; || &nbsp; || <tt>0x80</tt> || &nbsp; || ''Square'' button pressed
+|}
 
-Plugging the Sharp Shooter into the EXT socket sets bit `0x10` at [InputReport#Buttons_3_(PS,_Move,_T)_and_EXT offset 0x04]. Unplugging clears it again.
+== Accessing the values ==
 
-== Weapon selection ==
+In order to make the Sharp Shooter's button state available via Bluetooth, these values are mapped to specific positions in the Move controller's [[InputReport|Input Report]]. The following offsets are referring to the Input Report.
 
-The selected weapon is mapped to a single byte at [InputReport#External_device_data offset 0x2C] using the same bit mask as in the I²C communication (see table above).
+Note that the Sharp Shooter's pump-action grip is connected to the Move's T button. See the ''Trigger'' button's description below for more details.
 
-== Reload button ==
+=== Detecting the device ===
 
-Pressing the _Reload_ button sets bit `0x80` at [InputReport#External_device_data offset 0x2C].
+Plugging the Sharp Shooter into the EXT socket sets bit <tt>0x10</tt> at [[InputReport#Buttons_3_(PS,_Move,_T)_and_EXT|offset 0x04]]. Unplugging clears it again.
 
-== Move button ==
+=== Weapon selection ===
 
-Pressing the _Move_ button has the same effect as pressing the [InputReport#Buttons_3_(PS,_Move,_T)_and_EXT Move controller's Move button], i.e. both sources cannot be distinguished.
+The selected weapon is mapped to a single byte at [[InputReport#External_device_data|offset 0x2C]] using the same bit mask as in the I²C communication (see table above).
 
-== Trigger ==
+=== Reload button ===
 
-Pulling the _Trigger_ sets the bit 0x40 at offset 0x2C. Additionally it sets the [InputReport#T_button_values T button values] and [InputReport#Buttons_3_(PS,_Move,_T)_and_EXT T button bits] in the Input Report just as fully depressing the Move controller's T button.
+Pressing the ''Reload'' button sets bit <tt>0x80</tt> at [[InputReport#External_device_data|offset 0x2C]].
 
-Pulling the pump-action grip has exactly the same effect as pressing the Move controller's T button, i.e. both sources cannot be distinguished. Note that in this case the additional bit 0x40 at offset 0x2C is _not_ set, which makes it possible to distinguish between pulling the _Trigger_ and pulling the pump-action grip.
+=== Move button ===
 
-== Triangle and Square buttons ==
+Pressing the ''Move'' button has the same effect as pressing the [[InputReport#Buttons_3_(PS,_Move,_T)_and_EXT|Move controller's Move button]], i.e. both sources cannot be distinguished.
 
-Pressing the _Triangle_ or the _Square_ button has the same effect as pressing the [InputReport#Buttons_2_(X,_Square,_Circle,_Triangle) Move controller's corresponding button], i.e. both sources cannot be distinguished.
+=== Trigger ===
+
+Pulling the ''Trigger'' sets the bit 0x40 at offset 0x2C. Additionally it sets the [[InputReport#T_button_values|T button values]] and [[InputReport#Buttons_3_(PS,_Move,_T)_and_EXT|T button bits]] in the Input Report just as fully depressing the Move controller's T button.
+
+Pulling the pump-action grip has exactly the same effect as pressing the Move controller's T button, i.e. both sources cannot be distinguished. Note that in this case the additional bit 0x40 at offset 0x2C is ''not'' set, which makes it possible to distinguish between pulling the ''Trigger'' and pulling the pump-action grip.
+
+=== Triangle and Square buttons ===
+
+Pressing the ''Triangle'' or the ''Square'' button has the same effect as pressing the [[InputReport#Buttons_2_(X,_Square,_Circle,_Triangle)|Move controller's corresponding button]], i.e. both sources cannot be distinguished.
 
 
-= Hardware =
+== Hardware ==
 
-For the EXT interface's pinout and description see [ExtensionDevices#Hardware].
+For the EXT interface's pinout and description see [[ExtensionDevices#Hardware]].
 
 <table align="center">
 <tr>
-    <td width="360"><img src="http://wiki.moveonpc.googlecode.com/git/sharpshooter_board_top.jpg" /></td>
-    <td width="360"><img src="http://wiki.moveonpc.googlecode.com/git/sharpshooter_board_bottom_labeled.jpg" /></td>
+    <td width="360"><img src="sharpshooter_board_top.jpg" /></td>
+    <td width="360"><img src="sharpshooter_board_bottom_labeled.jpg" /></td>
 </tr>
 <tr>
     <td>Sharp Shooter board, top side</td>
@@ -97,6 +114,7 @@ For the EXT interface's pinout and description see [ExtensionDevices#Hardware].
 </tr>
 </table>
 
-== Resources ==
+=== Resources ===
 
- * <a href="http://wiki.moveonpc.googlecode.com/git/sharpshooter_board_schematic.pdf">Sharp Shooter Board schematic as PDF</a>
+* <a href="sharpshooter_board_schematic.pdf">Sharp Shooter Board schematic as PDF</a>
+

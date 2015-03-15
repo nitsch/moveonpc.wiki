@@ -1,15 +1,15 @@
-#summary Description of the Racing Wheel attachment
+__NOTOC__
 
-= Introduction =
+== Introduction ==
 
 http://us.playstation.com/ps3/accessories/playstation-move-racing-wheel-ps3.html
 
-For a detailed technical description of the Move's EXT interface see the wiki page on [ExtensionDevices extension devices].
+For a detailed technical description of the Move's EXT interface see the wiki page on [[ExtensionDevices|extension devices]].
 
 
-= Configuration data =
+== Configuration data ==
 
-{{{
+<pre>
 81 01 00 00 00 00 00 3c 00 00 00 00 00 00 00 00
 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
@@ -26,73 +26,101 @@ a0 02 01 01 00 a0 03 01 01 01 a0 04 01 04 2b a0
 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-}}}
+</pre>
 
-For an interpretation of this data see the section about [ExtensionDevices#Initialization_and_configuration initialization and configuration] of exension devices.
-
-
-= Protocol =
-
-The Racing Wheel uses the slave address `0xA0` – the read/write bit is included as LSB, so the read address is `0xA1` and the write address is `0xA0`. The Move sends single-byte feature queries to this address and receives single-byte responses that encode the Racing Wheel's current button states. The Move sends 7 of these queries in a repeating pattern (the overall sequence repeating approximately every 11–13 ms).
-
-The default responses are `0x00`, with the exception of query `0x07` in whose response the bits `0x3C` are always set. But depending on which Raching Wheel buttons are currently pressed, certain additional bits in the responses are set:
-
-|| || || || || || || || || *Racing Wheel button state* ||
-|| *Query* || `0x02` || `0x03` || `0x04` || `0x05` || `0x06` || `0x07` || `0x08` || ||
-|| *Response* || `0x01` || || || || || || || _Select_ button pressed ||
-|| *Response* || `0x08` || || || || || || || _Start_ button pressed ||
-|| *Response* || `0x10` || || || || || || || _D-pad UP_ pressed ||
-|| *Response* || `0x20` || || || || || || || _D-pad RIGHT_ pressed ||
-|| *Response* || `0x40` || || || || || || || _D-pad DOWN_ pressed ||
-|| *Response* || `0x80` || || || || || || || _D-pad LEFT_ pressed ||
-|| *Response* || || `0x04` || || || || || || _L1_ button pressed ||
-|| *Response* || || `0x08` || || || || || || _R1_ button pressed ||
-|| *Response* || || `0x10` || || || || || || _Triangle_ button pressed ||
-|| *Response* || || `0x20` || || || || || || _Circle_ button pressed ||
-|| *Response* || || `0x40` || || || || || || _X_ button pressed ||
-|| *Response* || || `0x80` || || || || || || _Square_ button pressed ||
-|| *Response* || || || 0–255 || || || || || _Throttle_ value ||
-|| *Response* || || || || 0–255 || || || || _L2_ button value ||
-|| *Response* || || || || || 0–255 || || || _R2_ button value ||
-|| *Response* || || || || || || `0x01` || || _Left Paddle_ pressed ||
-|| *Response* || || || || || || `0x02` || || _Right Paddle_ pressed ||
+For an interpretation of this data see the section about [[ExtensionDevices#Initialization_and_configuration|initialization and configuration]] of exension devices.
 
 
-= Accessing the values =
+== Protocol ==
 
-In order to make the Racing Wheel's button state available via Bluetooth, these values are mapped to specific positions in the Move controller's [InputReport Input Report]. The following offsets are referring to the Input Report.
+The Racing Wheel uses the slave address <tt>0xA0</tt> – the read/write bit is included as LSB, so the read address is <tt>0xA1</tt> and the write address is <tt>0xA0</tt>. The Move sends single-byte feature queries to this address and receives single-byte responses that encode the Racing Wheel's current button states. The Move sends 7 of these queries in a repeating pattern (the overall sequence repeating approximately every 11–13 ms).
 
-== Detecting the device ==
+The default responses are <tt>0x00</tt>, with the exception of query <tt>0x07</tt> in whose response the bits <tt>0x3C</tt> are always set. But depending on which Raching Wheel buttons are currently pressed, certain additional bits in the responses are set:
 
-Plugging the Racing Wheel into the EXT socket sets bit `0x10` at [InputReport#Buttons_3_(PS,_Move,_T)_and_EXT offset 0x04]. Unplugging clears it again.
+{|
+!
+!
+!
+!
+!
+!
+!
+!
+! Racing Wheel button state
+|-
+| '''Query'''    || <tt>0x02</tt> || <tt>0x03</tt> || <tt>0x04</tt> || <tt>0x05</tt> || <tt>0x06</tt> || <tt>0x07</tt> || <tt>0x08</tt> || 
+|-
+| '''Response''' || <tt>0x01</tt> || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || ''Select'' button pressed
+|-
+| '''Response''' || <tt>0x08</tt> || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || ''Start'' button pressed
+|-
+| '''Response''' || <tt>0x10</tt> || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || ''D-pad UP'' pressed
+|-
+| '''Response''' || <tt>0x20</tt> || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || ''D-pad RIGHT'' pressed
+|-
+| '''Response''' || <tt>0x40</tt> || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || ''D-pad DOWN'' pressed
+|-
+| '''Response''' || <tt>0x80</tt> || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || ''D-pad LEFT'' pressed
+|-
+| '''Response''' || &nbsp; || <tt>0x04</tt> || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || ''L1'' button pressed
+|-
+| '''Response''' || &nbsp; || <tt>0x08</tt> || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || ''R1'' button pressed
+|-
+| '''Response''' || &nbsp; || <tt>0x10</tt> || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || ''Triangle'' button pressed
+|-
+| '''Response''' || &nbsp; || <tt>0x20</tt> || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || ''Circle'' button pressed
+|-
+| '''Response''' || &nbsp; || <tt>0x40</tt> || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || ''X'' button pressed
+|-
+| '''Response''' || &nbsp; || <tt>0x80</tt> || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || ''Square'' button pressed
+|-
+| '''Response''' || &nbsp; || &nbsp; || 0–255 || &nbsp; || &nbsp; || &nbsp; || &nbsp; || ''Throttle'' value
+|-
+| '''Response''' || &nbsp; || &nbsp; || &nbsp; || 0–255 || &nbsp; || &nbsp; || &nbsp; || ''L2'' button value
+|-
+| '''Response''' || &nbsp; || &nbsp; || &nbsp; || &nbsp; || 0–255 || &nbsp; || &nbsp; || ''R2'' button value
+|-
+| '''Response''' || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || <tt>0x01</tt> || &nbsp; || ''Left Paddle'' pressed
+|-
+| '''Response''' || &nbsp; || &nbsp; || &nbsp; || &nbsp; || &nbsp; || <tt>0x02</tt> || &nbsp; || ''Right Paddle'' pressed
+|}
 
-== Start/Select ==
 
-Pressing the _Start_ or the _Select_ button has the same effect as pressing the [InputReport#Buttons_1_(Start,_Select) Move controller's corresponding button], i.e. both sources cannot be distinguished.
+== Accessing the values ==
 
-== D-Pad ==
+In order to make the Racing Wheel's button state available via Bluetooth, these values are mapped to specific positions in the Move controller's [[InputReport|Input Report]]. The following offsets are referring to the Input Report.
 
-Pressing the directional buttons sets bits at [InputReport#Buttons_1_(Start,_Select) offset 0x01] using the same bit mask as in the I²C communication (see table above).
+=== Detecting the device ===
 
-== L1/R1 buttons ==
+Plugging the Racing Wheel into the EXT socket sets bit <tt>0x10</tt> at [[InputReport#Buttons_3_(PS,_Move,_T)_and_EXT|offset 0x04]]. Unplugging clears it again.
 
-Pressing the _L1_ or _R1_ button sets bits at [InputReport#Buttons_2_(X,_Square,_Circle,_Triangle) offset 0x02] using the same bit mask as in the I²C communication (see table above).
+=== Start/Select ===
 
-== Symbol buttons ==
+Pressing the ''Start'' or the ''Select'' button has the same effect as pressing the [[InputReport#Buttons_1_(Start,_Select)|Move controller's corresponding button]], i.e. both sources cannot be distinguished.
 
-Pressing the _Triangle_, _Circle_, _X_ or _Square_ button has the same effect as pressing the [InputReport#Buttons_2_(X,_Square,_Circle,_Triangle) Move controller's corresponding button], i.e. both sources cannot be distinguished.
+=== D-Pad ===
 
-== Throttle ==
+Pressing the directional buttons sets bits at [[InputReport#Buttons_1_(Start,_Select)|offset 0x01]] using the same bit mask as in the I²C communication (see table above).
 
-The position of the analog _Throttle_ grip is mapped to [InputReport#External_device_data offset 0x2C]. Values range from `0x00` (not pressed) to `0xFF` (fully depressed).
+=== L1/R1 buttons ===
 
-== L2/R2 buttons ==
+Pressing the ''L1'' or ''R1'' button sets bits at [[InputReport#Buttons_2_(X,_Square,_Circle,_Triangle)|offset 0x02]] using the same bit mask as in the I²C communication (see table above).
 
-The position of the analog _L2_ and _R2_ buttons are mapped to [InputReport#External_device_data offset 0x2D] and [InputReport#External_device_data offset 0x2E], respectively. Values range from `0x00` (not pressed) to `0xFF` (fully depressed).
+=== Symbol buttons ===
 
-== Paddles ==
+Pressing the ''Triangle'', ''Circle'', ''X'' or ''Square'' button has the same effect as pressing the [[InputReport#Buttons_2_(X,_Square,_Circle,_Triangle)|Move controller's corresponding button]], i.e. both sources cannot be distinguished.
 
-Pressing the _Left Paddle_ or _Right Paddle_ sets bits at [InputReport#External_device_data offset 0x2F] using the same bit mask as in the I²C communication (see table above).
+=== Throttle ===
+
+The position of the analog ''Throttle'' grip is mapped to [[InputReport#External_device_data|offset 0x2C]]. Values range from <tt>0x00</tt> (not pressed) to <tt>0xFF</tt> (fully depressed).
+
+=== L2/R2 buttons ===
+
+The position of the analog ''L2'' and ''R2'' buttons are mapped to [[InputReport#External_device_data|offset 0x2D]] and [[InputReport#External_device_data|offset 0x2E]], respectively. Values range from <tt>0x00</tt> (not pressed) to <tt>0xFF</tt> (fully depressed).
+
+=== Paddles ===
+
+Pressing the ''Left Paddle'' or ''Right Paddle'' sets bits at [[InputReport#External_device_data|offset 0x2F]] using the same bit mask as in the I²C communication (see table above).
 
 
 
