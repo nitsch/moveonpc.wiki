@@ -17,7 +17,7 @@ An extension device is connected to the Move via the [[Hardware and firmware#use
 <table align="center">
 <tr>
     <td><img src="extension_port.jpg" /></td>
-    <td width="360"><img src="sharpshooter_extension_plug.jpg" /></td>
+    <td><img src="sharpshooter_extension_plug.jpg" /></td>
 </tr>
 <tr>
     <td>Move's EXT Port (with pins subsequently labeled)</td>

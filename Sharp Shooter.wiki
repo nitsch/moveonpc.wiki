@@ -105,8 +105,8 @@ For the EXT interface's pinout and description see [[Extension devices#user-cont
 
 <table align="center">
 <tr>
-    <td width="360"><img src="sharpshooter_board_top.jpg" /></td>
-    <td width="360"><img src="sharpshooter_board_bottom_labeled.jpg" /></td>
+    <td><img src="sharpshooter_board_top.jpg" /></td>
+    <td><img src="sharpshooter_board_bottom_labeled.jpg" /></td>
 </tr>
 <tr>
     <td>Sharp Shooter board, top side</td>
