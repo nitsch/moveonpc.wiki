@@ -111,7 +111,7 @@ This is a bit mask that indicates if ''X'' (<tt>0x40</tt>), ''Square'' (<tt>0x80
 
 === Buttons 3 (PS, Move, T) and EXT ===
 
-This is a bit mask that indicates if ''PS'' (<tt>0x0001</tt>), ''Move'' (<tt>0x4008</tt>) or the analog ''T'' button (<tt>0x8010</tt>) are pressed. The corresponding bits are set while the button is depressed. If set, the bit <tt>0x1000</tt> indicates that an [[Hardware and firmware#user-content-Extension_Socket|extension device]], such as the [[Sharp Shooter|Sharp Shooter attachment]], is currently attached, has successfully sent its config data and the Move sent the specified [[Extension devices#user-content-Sending_data|ExtOut data]] in reply.
+This is a bit mask that indicates if ''PS'' (<tt>0x0001</tt>), ''Move'' (<tt>0x4008</tt>) or the analog ''T'' button (<tt>0x8010</tt>) are pressed. The corresponding bits are set while the button is depressed. If set, the bit <tt>0x1000</tt> indicates that an [[Hardware and firmware#user-content-Extension_Socket|extension device]], such as the [[Sharp Shooter|Sharp Shooter attachment]], is currently attached, has successfully sent its config data and the Move sent the specified [[Extension devices#user-content-Echoing_data|ExtOut data]] in reply.
 
 Note that the upper byte of this bit mask is applied to the byte at offset <tt>0x04</tt> while the lower byte of this bit mask is applied to the byte at offset <tt>0x03</tt>.
 

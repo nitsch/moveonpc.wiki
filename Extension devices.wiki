@@ -190,7 +190,7 @@ The ''mergeMode'' field sets the operator used for merging the feature data with
 The byte offset given by ''dstOffset'' is relative to the '''second''' byte in the Move's [[Input report]]. Since the first byte always contains the fixed Report ID, writable data starts at the second byte. The Input Report buffer size limits valid offsets to the range <tt>0</tt> ≤ ''dstOffset'' ≤ <tt>0x2F</tt>.
 
 
-=== Sending data ===
+=== Echoing data ===
 
 Following initialization and configuration is the actual data exchange between Move and extension device.
 
@@ -216,4 +216,10 @@ I²C communication for a single feature request looks as follows (with N as ''da
 The list of features is processed in the order in which they appeared in the ''ExtIn'' config.
 
 The frequency of polling varies slightly. For instance, an update to all of the Sharp Shooter's 6 features is performed approximately every 11–13 ms.
+
+
+=== Sending feature data ===
+
+Arbitrary data can be sent to the extension device using [[Feature report 0xE0]]. Currently, only the [[Racing Wheel]] accepts such data to control its two rumble motors.
+
 

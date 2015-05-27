@@ -1,8 +1,12 @@
-[[Extension devices]] initially send [[Extension devices#user-content-Initialization_and_configuration|config data]] which, among other things, contains a device ID for identifying the different possible extension devices. This feature lets you retrieve this data.
+__NOTOC__
+
+[[Extension devices]] initially send [[Extension devices#user-content-Initialization_and_configuration|config data]] which, among other things, contains a device ID for identifying the different possible extension devices. This feature report lets you retrieve this data. Extension devices that accept input data (currently only the [[Racing Wheel|Racing Wheel's]] rumble motors) can be fed data using this report, too.
+
+== Retrieving data ==
 
 Retrieving data from an extension device requires two steps: sending report 0xE0 with the desired read configuration, and then reading report 0xE0 to get the actual data.
 
-== Sending the report ==
+=== Sending the report ===
 
 {|
 ! Byte offset
@@ -26,7 +30,7 @@ Setting the ''Mode selector'' != 0 sets up a read operation of ''Length'' bytes 
 
 Since the data buffer in the read result (see next section) is limited to 40 bytes, it does not make any sense to specify ''Length'' > 40. If you do, it will internally be limited to 40.
 
-== Reading the report ==
+=== Reading the report ===
 
 {|
 ! Byte offset
@@ -49,4 +53,33 @@ Since the data buffer in the read result (see next section) is limited to 40 byt
 |}
 
 The ''Error flag'' will be zero if the operation was successful, otherwise it will be non-zero (if no extension device is connected, for example). The ''Slave address'', ''Offset'', and ''Length'' fields will contain the values specified in the previous sending of this report. Starting at offset <tt>0x09</tt> is the actual data retrieved from the extension device. If less than 40 bytes have been requested, the remaining bytes will be zero.
+
+
+== Sending data  ==
+
+Feeding data to an Extension device works by simply sending report 0xE0. The fields in the report are slightly different from the usage for [[Feature report 0xE0#user-content-Sending_the_report|setting up a read operation]] though:
+
+{|
+! Byte offset
+! Length (in bytes)
+! Description
+|-
+| 0x00 || 1 || HID Report ID (always 0xE0)
+|-
+| 0x01 || 1 || Mode selector
+|-
+| 0x02 || 1 || Target extension device's I²C slave address
+|-
+| 0x03 || 1 || Control byte
+|-
+| 0x04 || 1 || Length
+|-
+| 0x05 || 4 || ''unused'' (set it to zeros)
+|-
+| 0x09 || 40 || Data
+|}
+
+Setting the ''Mode selector'' = 1 sets up a write operation of ''Length''+1 bytes of data. The I²C slave address for Sony's official extension devices is always <tt>0xA0</tt>.
+
+The ''Control'' byte and the specified number of bytes from the ''Data'' buffer will be transmitted to the Extension device via I²C as soon as the Move receives the feature report. The Move will copy the ''Control'' byte to the first byte of its I²C send buffer and then append the first ''Length'' number of bytes from ''Data''. What this data does is entirely up to the Extension device to decide.
 
