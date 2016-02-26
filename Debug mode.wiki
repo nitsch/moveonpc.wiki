@@ -1,0 +1,10 @@
+__NOTOC__
+
+The Move controller ships with a working debug interface. It is, however, disabled by default.
+
+Enabling debug mode is a matter of simply changing the flag at address 0x20000B00 in the MCU's SRAM to any non-zero value. Use [[Feature report 0xF1]] to do this. You will recognize a Move controller in debug mode by an additional USB ACM interface that will show up when checking with <tt>lsusb</tt> for instance. The controller can still be used as usual, of course.
+
+If in debug mode, the Move's "debug task" will output all sorts of information, most of it Bluetooth-related.
+
+Also running on the device is a "monitor task" which allows to query and modify certain low-level features of the device as well as internals of the underlying RTOS. It operates on a simple text interface that offers 33 different commands.
+

@@ -1,6 +1,8 @@
 '''[[Hardware and Firmware]]'''
 
-'''[[Extension devices]]'''
+* [[Debug mode]]
+
+<p>'''[[Extension devices]]'''</p>
 
 * [[Racing Wheel]]
 * [[Sharp Shooter]]
