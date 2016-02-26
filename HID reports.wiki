@@ -10,7 +10,7 @@ __NOTOC__
 * BT Feature report 0x11
 * BT Feature report 0xA1: "Response" in [[Authentication|authentication scheme with the PS3]]
 * BT Feature report 0xE0: [[Feature report 0xE0|external device access control]] (EXT connector)
-* USB/BT Feature report 0xF1: read access to 1024 bytes of internal Flash memory (containing things such as the controller's [[Calibration data]])
+* USB/BT Feature report 0xF1: read access to 1024 bytes of [[Feature report 0xF1|internal Flash memory]] (containing things such as the controller's [[Calibration data]])
 * BT Feature report 0xF7: [[Feature report 0xF7|miscellaneous debug data]]
 * BT Feature report 0xF8
 * BT Feature report 0xF9: Firmware version
@@ -24,7 +24,7 @@ __NOTOC__
 * BT Output report 0x06: Same as Output report 0x02, but expects a 9 byte buffer (inluding Report ID)
 * BT Feature report 0xA0: "Challenge" in [[Authentication|authentication scheme with the PS3]]
 * BT Feature report 0xE0: [[Feature report 0xE0|external device access control]] (EXT connector)
-* USB/BT Feature report 0xF1: write access to 1024 bytes of internal Flash memory (containing things such as the controller's [[Calibration data]])
+* USB/BT Feature report 0xF1: write access to 1024 bytes of [[Feature report 0xF1|internal Flash memory]] (containing things such as the controller's [[Calibration data]])
 * USB Feature report 0xF2: [[Feature report 0xF2|Controller's operation mode]]
 * USB Feature report 0xFA: Sphere color (keeps glowing without need to refresh)
 * USB report 0xFB: Debug data? (set state of the output pins PB0–15, PE0–15 and a related internal variable)
