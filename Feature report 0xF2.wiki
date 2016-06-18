@@ -27,11 +27,11 @@ After changing the operation mode, the small red LED near the Move's USB socket 
 ! Operation mode
 ! LED sequence
 |-
-| default || always ON (if connected to BT host)
+| default || <img src="status_led_normal.gif" /> always ON (if connected to BT host)
 |-
-| USB DFU || 0101111111
+| USB DFU || <img src="status_led_stdfu.gif" /> 0101111111
 |-
-| BT DFU || 0111111111
+| BT DFU || <img src="status_led_btdfu.gif" /> 0111111111
 |}
 
 In the above table, a <tt>1</tt> indicates that the LED is lit while a <tt>0</tt> indicates that the LED is off. The patterns repeat continuously. So, for instance, in USB DFU mode, the LED will be on most of the time and only shortly flash twice in a row.
