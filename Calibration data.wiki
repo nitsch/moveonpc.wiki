@@ -21,6 +21,8 @@ The Move submits its calibration data in HID report 0x10. Unlike other reports f
 00
 </pre>
 
+This data is stored in the Move's Flash memory as binary blob and is unique to every controller.
+
 The following section explains the report's format in detail, e.g. how to interpret the data. There is, however, a lot of guessing involved. If you figured out one of the missing parts, please let us know or add it to this page yourself! Raw calibration data read from different controllers can be found at bottom of this page.
 
 
