@@ -136,3 +136,8 @@ Pressing the ''Left Paddle'' or ''Right Paddle'' sets bits at [[Input report#use
 Use [[Feature report 0xE0#user-content-Sending_data|Feature report 0xE0]] to control the rumble motors. See the description for [[Racing Wheel#user-content-Sending_values|sending values]] above for details.
 
 
+== Hardware ==
+
+The Racing Wheel is powered by a STM8S903K3 8-bit MCU which handles the I²C communication with the Move, controls the rumble motors, and processes the digital and analog inputs from the buttons. The device is not locked in any way, so you can freely access its EEPROM and flash memory using the MCU's Single Wire Interface Module (SWIM).
+
+
