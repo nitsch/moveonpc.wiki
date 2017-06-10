@@ -86,6 +86,15 @@ The default responses are <tt>0x00</tt>, with the exception of query <tt>0x07</t
 |}
 
 
+=== Sending values ===
+
+The Racing Wheel contains a rumble motor in each one of its handles. These can be controlled by sending a command message which is either 2 or 3 bytes long over I²C, depending on whether you want to set both rumble values at the same time or just one separately.
+
+The first byte always determines the mode. Set it to <tt>0x20</tt> to control the right (second byte) and left  (third byte) rumble motor separately. When sending only 2 bytes, setting the control byte to <tt>0x20</tt> will address only the ''right'' rumble motor with the second byte. Setting the control byte to <tt>0x21</tt> will address only the ''left'' rumble motor with the second byte. Setting the control byte to <tt>0x22</tt> will address ''both'' rumble motors with the second byte, setting them to the same value.
+
+Like with the Move, the Racing Wheel's rumble motors will automatically stop after a short period of time. If you need longer rumble times, you must periodically resend to refresh.
+
+
 == Accessing the values ==
 
 In order to make the Racing Wheel's button state available via Bluetooth, these values are mapped to specific positions in the Move controller's [[Input report]]. The following offsets are referring to the Input Report.
@@ -122,5 +131,8 @@ The position of the analog ''L2'' and ''R2'' buttons are mapped to [[Input repor
 
 Pressing the ''Left Paddle'' or ''Right Paddle'' sets bits at [[Input report#user-content-External_device_data|offset 0x2F]] using the same bit mask as in the I²C communication (see table above).
 
+=== Rumble motors ===
+
+Use [[Feature report 0xE0#user-content-Sending_data|Feature report 0xE0]] to control the rumble motors. See the description for [[Racing Wheel#user-content-Sending_values|sending values]] above for details.
 
 
