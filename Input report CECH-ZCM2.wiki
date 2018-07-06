@@ -1,0 +1,145 @@
+__NOTOC__
+
+''Note: This information applies only to the new CECH-ZCM2 models, not the older [[Input Report|CECH-ZCM1 models]].''
+
+
+== Introduction ==
+
+The Move submits its status and sensor data in HID input report 0x01 that will typically look like this:
+
+<pre>
+01 00 00 00 01 00 00 00 00 00 00 7f 05 3e fc f6
+00 b6 0f 3e fc f6 00 b6 0f f7 ff 0a 00 fe ff f7
+ff 0a 00 fe ff 90 50 f2 7f 00 00 f2 00 c8 71 aa
+d0
+</pre>
+
+The following section explains the report's format in detail, e.g. how to interpret the data.
+
+
+
+== Details ==
+
+<img src="movelocalcoordinates.png" align="right" />
+
+Fields that cover more than one byte are stored as little-endian, i.e. the least significant byte comes first. Description of the axes assumes that the Move is held with the buttons pointing up and the glowing ball pointing away from you:
+
+* X-axis pointing to the right
+* Y-axis pointing up
+* Z-axis pointing away from you.
+
+{|
+! Byte offset
+! Length (in bytes)
+! Description
+|-
+| 0x00 || 1 || HID Report ID (always 0x01)
+|-
+| 0x01 || 1 || Buttons 1 (Start, Select)
+|-
+| 0x02 || 1 || Buttons 2 (X, Square, Circle, Triangle)
+|-
+| 0x03 || 2<sup>''note 1''</sup> || Buttons 3 (PS, Move, T) and EXT
+|-
+| 0x04 || 1<sup>''note 2''</sup> || Sequence number
+|-
+| 0x05 || 1 || T button values
+|-
+| 0x06 || 1 || heavily low-pass filtered version of offset 0x05
+|-
+| 0x07 || 4 || always 0x00000000
+|-
+| 0x0B || 1 || Timestamp (upper byte)
+|-
+| 0x0C || 1 || Battery level
+|-
+| 0x0D || 2 || X-axis accelerometer
+|-
+| 0x0F || 2 || Z-axis accelerometer
+|-
+| 0x11 || 2 || Y-axis accelerometer
+|-
+| 0x13 || 2 || same as offset 0x0D
+|-
+| 0x15 || 2 || same as offset 0x0F
+|-
+| 0x17 || 2 || same as offset 0x11
+|-
+| 0x19 || 2 || X-axis gyroscope
+|-
+| 0x1B || 2 || Z-axis gyroscope
+|-
+| 0x1D || 2 || Y-axis gyroscope
+|-
+| 0x1F || 2 || same as offset 0x19
+|-
+| 0x21 || 2 || same as offset 0x1B
+|-
+| 0x23 || 2 || same as offset 0x1D
+|-
+| 0x25 || 2<sup>''note 1''</sup> || Temperature
+|-
+| 0x27 || 2 || same as timestamp at offsets 0x0B, 0x2B
+|-
+| 0x29 || 2 || Always 0x0000
+|-
+| 0x2B || 1 || Timestamp (lower byte)
+|}
+
+''note 1'': This field actually covers 12 bits. Only the ''upper'' nibble of the byte at the specified offset+1 belongs to this field and makes up the ''lower'' 4 bits of the 12-bit value.
+
+''note 2'': This field actually covers 4 bits. Only the ''lower'' nibble of the byte at the specified offset belongs to this field. The upper nibble belongs to the previous field.
+
+
+
+=== Buttons 1 (Start, Select) ===
+
+This is a bit mask that indicates if ''Select'' (value <tt>0x01</tt>) or ''Start'' (value <tt>0x08</tt>) are pressed. The corresponding bit is set while the button is depressed.
+
+
+=== Buttons 2 (X, Square, Circle, Triangle) ===
+
+This is a bit mask that indicates if ''X'' (<tt>0x40</tt>), ''Square'' (<tt>0x80</tt>), ''Circle'' (<tt>0x20</tt>) or ''Triangle'' (<tt>0x10</tt>) are pressed. The corresponding bit is set while the button is depressed.
+
+
+=== Buttons 3 (PS, Move, T) and EXT ===
+
+This is a bit mask that indicates if ''PS'' (<tt>0x0001</tt>), ''Move'' (<tt>0x4008</tt>) or the analog ''T'' button (<tt>0x8010</tt>) are pressed. The corresponding bits are set while the button is depressed.
+
+Note that the upper byte of this bit mask is applied to the byte at offset <tt>0x04</tt> while the lower byte of this bit mask is applied to the byte at offset <tt>0x03</tt>.
+
+
+=== Sequence number ===
+
+This field has only 4-bit resolution. It increases with every received report and overflows at value <tt>0x0F</tt>. It can be used as a simple mechanism to detect missed reports.
+
+
+=== T button values ===
+
+This field indicates the analog T button's position, ranging from <tt>0x00</tt> (not pressed) to <tt>0xFF</tt> (fully depressed).
+
+
+=== Timestamp ===
+
+This is a 16-bit counter that continuously increases with every report and overflows at value <tt>0xFFFF</tt>. Its lower byte is located at offset <tt>0x2B</tt>, its upper byte at offset <tt>0x0B</tt>. The same value is duplicated in a 16-bit word at offset <tt>0x27</tt>. The value is build from an internal counter and could be used to measure the time interval between two consecutive reports.
+
+
+=== Battery level ===
+
+This field reports the controller's battery level, a value of <tt>0x05</tt> meaning fully charged. If the controller is connected via USB cable the value is either <tt>0xEE</tt> (charging) or <tt>0xEF</tt> (fully charged).
+
+
+=== Accelerometer ===
+
+These fields contain 16-bit data of the tri-axis accelerometer. The values are signed and stored as two's complement (0 being the ideal zero G level).
+
+
+=== Gyroscope ===
+
+These fields contain 16-bit data of the tri-axis gyrometer. The values are signed and stored as two's complement (0 being the 0 rad<sup>-1</sup> level).
+
+
+=== Temperature ===
+
+This field reports temperature as a 12-bit value. It contains the raw ADC value (plus an offset) measured at a voltage divider which contains a thermistor. Unless we find out which thermistor exactly is used (extremely unlikely considering the unlabeled part on the PCB), the only way to derive a temperature from these values is conducting our own measurements.
+
