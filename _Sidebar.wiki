@@ -10,7 +10,7 @@
 <p>'''[[HID reports]]'''</p>
 
 * [[Input report]]
-* [[Input report CECH-ZCM2]]
+* [[Input report CECH‐ZCM2]]
 * [[Navigation Input report]]
 * [[Authentication]]
 * [[Calibration data]]
