@@ -73,7 +73,7 @@ Since calibration data is split across three parts it has to be reassembled firs
 |-
 | 0x38 || 7 || all 0x00
 |-
-| 0x3F || 1 || always either 0x00 or 0x01 (fixed for each controller)
+| 0x3F || 1 || always either 0x00, 0x01, or 0x02 (fixed for each controller)
 |-
 | 0x40 || 2 || always 0x0100
 |-
@@ -156,7 +156,7 @@ But there is one sure thing: if we subtract them from the gyro readings, we get 
 
 === Byte at 0x3F ===
 
-No idea what (if anything) this means. It is 0x00 for 6 out of 8 different controllers and 0x01 for the remaining two.
+No idea what (if anything) this means. It is 0x00 for 6 out of 8 different controllers and 0x01 for the remaining two. Recently, I stumbled upon a controller that had a 0x02 there.
 
 
 === Gyroscopes ===
