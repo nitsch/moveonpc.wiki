@@ -1,0 +1,146 @@
+__NOTOC__
+
+''Note: This information applies only to the new CECH-ZCM2 models, not the older [[Calibration data|CECH-ZCM1 models]].''
+
+
+== Introduction ==
+
+The Move submits its calibration data in HID report 0x10. Unlike other reports from the controller, this one has to be read ''two times'' to get everything. The results will typically look like this:
+
+<pre>
+10 00 22 10 fd ff 3c 00 1b f0 07 00 d3 ff 2a 00
+07 10 e2 ff 15 00 04 f0 11 00 f9 ff 0a 00 fe 0f
+46 00 dc ff d6 ef fb ff 07 00 ff ff 9c 00 00 00
+00
+
+10 81 1a 05 00 17 00 9b ff ac 1a 0d 00 5a ff 06
+00 9a 1a 59 e5 08 00 e5 ff 58 00 63 e5 ef ff 81
+00 06 00 62 e5 1c 02 1c 02 04 00 00 00 00 00 00
+00
+</pre>
+
+This data is stored in the Move's Flash memory as binary blob and is unique to every controller.
+
+The following section explains the report's format in detail, e.g. how to interpret the data. There is, however, a lot of guessing involved. If you figured out one of the missing parts, please let us know or add it to this page yourself! Raw calibration data read from different controllers can be found at bottom of this page.
+
+
+== Details ==
+
+<img src="movelocalcoordinates.png" align="right" />
+
+Fields that cover more than one byte are stored as little-endian, i.e. the least significant byte comes first. The same notation is used in the table below! Description of the axes assumes that the Move is held with the buttons pointing up and the glowing ball pointing away from you:
+
+* X-axis pointing to the right
+* Y-axis pointing up
+* Z-axis pointing away from you.
+
+<p>
+Since calibration data is split across two parts it has to be reassembled first. In each of the reports, the second byte's lower nibble identifies which of the two blocks we are dealing with. Note that the first report retrieved might as well be the last one in order. The following table assumes that the two reports are chained together in correct order, skipping the first two bytes (report ID and block index) of the second block!
+</p>
+
+{|
+! Byte offset
+! Length (in bytes)
+! Description
+|-
+| 0x00 || 1 || HID Report ID (always 0x10)
+|-
+| 0x01 || 1 || Index to keep blocks in order
+|-
+| 0x02 || 6 || Accelerometer, orientation #1 (max. X)
+|-
+| 0x08 || 6 || Accelerometer, orientation #2 (min. X)
+|-
+| 0x0E || 6 || Accelerometer, orientation #3 (max. Z)
+|-
+| 0x14 || 6 || Accelerometer, orientation #4 (min. Z)
+|-
+| 0x1A || 6 || Accelerometer, orientation #5 (max. Y)
+|-
+| 0x20 || 6 || Accelerometer, orientation #6 (min. Y)
+|-
+| 0x26 || 6 || Gyro bias (?)
+|-
+| 0x2C || 2 ||
+|-
+| 0x2E || 2 ||
+|-
+| 0x30 || 6 || Gyroscopes, rotation +X (80 rpm)  (?)
+|-
+| 0x36 || 6 || Gyroscopes, rotation +Z (80 rpm)  (?)
+|-
+| 0x3C || 6 || Gyroscopes, rotation +Y (80 rpm)  (?)
+|-
+| 0x42 || 6 || Gyroscopes, rotation -X (80 rpm)  (?)
+|-
+| 0x48 || 6 || Gyroscopes, rotation -Z (80 rpm)  (?)
+|-
+| 0x4E || 6 || Gyroscopes, rotation -Y (80 rpm)  (?)
+|-
+| 0x54 || 2 ||
+|-
+| 0x56 || 2 ||
+|-
+| 0x58 || 2 ||
+|-
+| 0x5A || 2 ||
+|-
+| 0x5C || 2 ||
+|-
+| 0x5E || 2 ||
+|}
+
+
+=== Index to keep blocks in order ===
+
+The lower nibble of this byte indicates where to put this report in the reassembled block. It can either be 0x00 or 0x81. Not sure what the additional high bit for the seconds blocks means. It probably only indicates that this is the last block.
+
+
+=== Accelerometer, orientation #n ===
+
+Accelerometer values for 6 different orientations (6-point tumble test, read more: http://www.gcdataconcepts.com/calibration.html). Order of the axes is X-Z-Y for each orientation. The values are signed 16-bit integers and stored as two's complement (0 being the ideal zero G level).
+
+From these values alone the bias vector and the gain matrix can be calculated with a multidimensional optimization algorithm, e.g. the downhill simplex algorithm.
+
+Do not confuse them with the maximum output these sensors can report (e.g. by violently shaking the controller)!
+
+The description in the above table contains information which axis is reporting minimum or maximum. To further illustrate, these are the decoded min/max accelerometer values found in the sample calibration data at the top of this page.
+
+{|
+! Byte offset
+! X-member
+! Z-member
+! Y-member
+|-
+| 0x02 || '''4130'''  || −3          || 60
+|-
+| 0x08 || '''−4096''' || 7           || −45
+|-
+| 0x0E || 42          || '''4103'''  || −30
+|-
+| 0x14 || 21          || '''−4092''' || 17
+|-
+| 0x1A || −7          || 10          || '''4094'''
+|-
+| 0x20 ||  70         || −36         || '''−4138'''
+|}
+
+
+=== Gyroscopes ===
+
+Gyroscope readings for rotation at some fixed speed (80 rpm? Need to measure!) about the 3 main axes, both directions each. The axis order is X-Z-Y. The values are signed 16-bit integers and stored as two's complement (0 being the 0 rad/s level).
+
+
+== Calibration data ==
+
+This section contains calibration data read from different Move Motion controllers. Feel free to add more.
+
+<pre>
+10 00 22 10 fd ff 3c 00 1b f0 07 00 d3 ff 2a 00
+07 10 e2 ff 15 00 04 f0 11 00 f9 ff 0a 00 fe 0f
+46 00 dc ff d6 ef fb ff 07 00 ff ff 9c 00 00 00
+00 1a 05 00 17 00 9b ff ac 1a 0d 00 5a ff 06 00
+9a 1a 59 e5 08 00 e5 ff 58 00 63 e5 ef ff 81 00
+06 00 62 e5 1c 02 1c 02 04 00 00 00 00 00 00 00
+</pre>
+
