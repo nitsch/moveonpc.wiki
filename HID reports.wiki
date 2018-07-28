@@ -8,7 +8,7 @@ __NOTOC__
 * BT Feature report 0x04: Bluetooth device addresses
 ** Controller's own Bluetooth device address (e.g. 11:22:33:44:55:66)
 ** Host's Bluetooth device address (e.g. AA:BB:CC:DD:EE:FF)
-** the addresses are reported as <tt>04 FF EE DD CC BB AA 08 25 00 66 55 44 33 22 11</tt>, i.e. the addresses start at offset <tt>0x02</tt> and <tt>0x0A</tt>, respectively, and they are stored backwards
+** the addresses are reported as <tt>04 66 55 44 33 22 11 08 25 00 FF EE DD CC BB AA</tt>, i.e. the addresses start at offset <tt>0x01</tt> and <tt>0x0A</tt>, respectively, and they are stored backwards
 * BT Feature report 0x10: [[Calibration data]]
 * BT Feature report 0x11
 * BT Feature report 0xA1: "Response" in [[Authentication|authentication scheme with the PS3]]
