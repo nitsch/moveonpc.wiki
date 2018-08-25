@@ -1,5 +1,8 @@
 __NOTOC__
 
+''Note: This information applies only to the old CECH-ZCM1 models, not the newer CECH-ZCM2 models.''
+
+
 [[Extension devices]] initially send [[Extension devices#user-content-Initialization_and_configuration|config data]] which, among other things, contains a device ID for identifying the different possible extension devices. This feature report lets you retrieve this data. Extension devices that accept input data (currently only the [[Racing Wheel|Racing Wheel's]] rumble motors) can be fed data using this report, too.
 
 == Retrieving data ==

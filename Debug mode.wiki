@@ -1,5 +1,8 @@
 __NOTOC__
 
+''Note: This information applies only to the old CECH-ZCM1 models, not the newer CECH-ZCM2 models.''
+
+
 The Move controller ships with a working debug interface. It is, however, disabled by default.
 
 Enabling debug mode is a matter of simply changing the flag at address 0x20000B00 in the MCU's SRAM to any non-zero value. Use [[Feature report 0xF1]] to do this. You will recognize a Move controller in debug mode by an additional USB ACM interface that will show up when checking with <tt>lsusb</tt> for instance. The controller can still be used as usual, of course.

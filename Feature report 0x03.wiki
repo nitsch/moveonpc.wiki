@@ -1,3 +1,6 @@
+''Note: This information applies only to the old CECH-ZCM1 models, not the newer CECH-ZCM2 models.''
+
+
 The RGB LEDs in the Move controller are dimmed using pulse-width modulation (PWM). This Feature report lets you modify the PWM frequency. The default is around 188 kHz and can also be restored by resetting the controller (using the small reset button on the back). The report is structured as follows:
 
 {|

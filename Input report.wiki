@@ -1,5 +1,8 @@
 __NOTOC__
 
+''Note: This information applies only to the old CECH-ZCM1 models, not the newer [[Input report CECH‐ZCM2|CECH-ZCM2 models]].''
+
+
 == Introduction ==
 
 The Move submits its status and sensor data in HID reports that will typically look like this:

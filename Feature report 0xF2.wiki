@@ -1,3 +1,6 @@
+''Note: This information applies only to the old CECH-ZCM1 models, not the newer CECH-ZCM2 models.''
+
+
 Using this USB/BT Feature report, you can set the Move controller's operation mode. The first byte, as usual, must be the report ID. The second byte controls what to do. The following values are possible:
 
 {|

@@ -1,5 +1,8 @@
 __NOTOC__
 
+''Note: This information applies only to the old CECH-ZCM1 models, not the newer [[Calibration data CECH‐ZCM2|CECH-ZCM2 models]].''
+
+
 == Introduction ==
 
 The Move submits its calibration data in HID report 0x10. Unlike other reports from the controller, this one has to be read ''three times'' to get everything. The results will typically look like this:

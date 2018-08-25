@@ -1,3 +1,6 @@
+''Note: This information applies only to the old CECH-ZCM1 models, not the newer CECH-ZCM2 models.''
+
+
 {|
 ! Byte offset
 ! Description

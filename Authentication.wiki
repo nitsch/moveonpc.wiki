@@ -1,3 +1,6 @@
+''Note: This information applies only to the old CECH-ZCM1 models, not the newer CECH-ZCM2 models.''
+
+
 == Introduction ==
 
 The PS3 is using an authentication system to identify legit Move controllers. It is implemented as some kind of challege-response scheme using the BT HID Feature reports <tt>0xA0</tt> and <tt>0xA1</tt>.

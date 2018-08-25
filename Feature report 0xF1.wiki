@@ -1,5 +1,8 @@
 __NOTOC__
 
+''Note: This information applies only to the old CECH-ZCM1 models, not the newer CECH-ZCM2 models.''
+
+
 Using this USB/BT feature report, you can read and write certain parts of the MCU's flash memory. Among other things, the current host's Bluetooth device address and the Move's [[Calibration data|calibration data]] are stored in this section. Unlike the SRAM, the flash memory keeps the stored data even if the controller is reset or powered down.
 
 What this report actually does is reading and writing inside a range of 1024 bytes inside the MCU's SRAM. This range starts at address 0x20000A40. At startup, this location is copied from a range starting at address 0x0801F800 in flash memory. Writing new values to the SRAM automatically triggers the flash memory to also be updated. So, these portions of SRAM and flash memory are always kept in sync.

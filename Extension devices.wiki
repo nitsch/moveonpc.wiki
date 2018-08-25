@@ -1,5 +1,8 @@
 __NOTOC__
 
+''Note: This information applies only to the old CECH-ZCM1 models, not the newer CECH-ZCM2 models.''
+
+
 == Introduction ==
 
 The Move features an [[Hardware and firmware#user-content-Extension_Socket|Extension Socket]] (EXT) which allows additional devices to be connected and communicate with the Move using the [https://en.wikipedia.org/wiki/I%C2%B2C I²C] interface, with the Move acting as ''master node'' and a bus speed of 400 kbit/s (Fast Mode). This socket also acts as power supply for the extension device.
