@@ -65,17 +65,17 @@ Since calibration data is split across two parts it has to be reassembled first.
 |-
 | 0x2E || 2 ||
 |-
-| 0x30 || 6 || Gyroscopes, rotation +X (80 rpm)  (?)
+| 0x30 || 6 || Gyroscopes, rotation +X (40 rpm)  (?)
 |-
-| 0x36 || 6 || Gyroscopes, rotation +Z (80 rpm)  (?)
+| 0x36 || 6 || Gyroscopes, rotation +Z (40 rpm)  (?)
 |-
-| 0x3C || 6 || Gyroscopes, rotation +Y (80 rpm)  (?)
+| 0x3C || 6 || Gyroscopes, rotation +Y (40 rpm)  (?)
 |-
-| 0x42 || 6 || Gyroscopes, rotation -X (80 rpm)  (?)
+| 0x42 || 6 || Gyroscopes, rotation -X (40 rpm)  (?)
 |-
-| 0x48 || 6 || Gyroscopes, rotation -Z (80 rpm)  (?)
+| 0x48 || 6 || Gyroscopes, rotation -Z (40 rpm)  (?)
 |-
-| 0x4E || 6 || Gyroscopes, rotation -Y (80 rpm)  (?)
+| 0x4E || 6 || Gyroscopes, rotation -Y (40 rpm)  (?)
 |-
 | 0x54 || 2 ||
 |-
@@ -128,8 +128,9 @@ The description in the above table contains information which axis is reporting 
 
 === Gyroscopes ===
 
-Gyroscope readings for rotation at some fixed speed (80 rpm? Need to measure!) about the 3 main axes, both directions each. The axis order is X-Z-Y. The values are signed 16-bit integers and stored as two's complement (0 being the 0 rad/s level).
+Gyroscope readings for rotation at some fixed speed (Best results so far obtained assuming 40 rpm. Still needs more precise measurement!) about the 3 main axes, both directions each. The axis order is X-Z-Y. The values are signed 16-bit integers and stored as two's complement (0 being the 0 rad/s level). It's not clear if we should do the same thing as the accelerometer values and compute the gyro gain as 1 / ((max - min)/2).
 
+There also appears to be a small-valued vector stored at 0x26 that might be some gyro bias or drift values, but it's unclear what the units are (Same RPM units as the gyro readings? Radians/sec? Degrees/sec?). Some gyro drift measurements are needed.
 
 == Calibration data ==
 
