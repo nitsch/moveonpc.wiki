@@ -141,5 +141,5 @@ These fields contain 16-bit data of the tri-axis gyrometer. The values are signe
 
 === Temperature ===
 
-This field reports temperature as a 12-bit value. It contains the raw ADC value (plus an offset) measured at a voltage divider which contains a thermistor. Unless we find out which thermistor exactly is used (extremely unlikely considering the unlabeled part on the PCB), the only way to derive a temperature from these values is conducting our own measurements.
+This field reports raw temperature readings as a 12-bit integer.
 
