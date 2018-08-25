@@ -136,7 +136,7 @@ These fields contain 16-bit data of the tri-axis accelerometer. The values are s
 
 === Gyroscope ===
 
-These fields contain 16-bit data of the tri-axis gyrometer. The values are signed and stored as two's complement (0 being the 0 rad<sup>-1</sup> level).
+These fields contain 16-bit data of the tri-axis gyrometer. The values are signed and stored as two's complement (0 being the 0 rad/s level).
 
 
 === Temperature ===

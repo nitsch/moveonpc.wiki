@@ -143,7 +143,7 @@ These fields contain 16-bit data of the tri-axis accelerometer. The values are s
 
 === Gyroscope ===
 
-These fields contain 16-bit data of the tri-axis gyrometer. The values are shifted up to always report positive numbers. Subtract <tt>0x8000</tt> (the 0 rad<sup>-1</sup> level) to obtain signed values and determine direction from the sign.
+These fields contain 16-bit data of the tri-axis gyrometer. The values are shifted up to always report positive numbers. Subtract <tt>0x8000</tt> (the 0 rad/s level) to obtain signed values and determine direction from the sign.
 
 
 === Temperature ===
