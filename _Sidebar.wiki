@@ -14,6 +14,7 @@
 * [[Navigation Input report]]
 * [[Authentication]]
 * [[Calibration data]]
+* [[Calibration data CECH‐ZCM2]]
 * [[Feature report 0x03]]
 * [[Feature report 0xE0]]
 * [[Feature report 0xF1]]
