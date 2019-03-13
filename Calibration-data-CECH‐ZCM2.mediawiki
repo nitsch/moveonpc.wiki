@@ -136,10 +136,10 @@ There also appears to be a small-valued vector stored at 0x26 that might be some
 
 This section contains calibration data read from different Move Motion controllers. Feel free to add more.
 
-To get the data easily use, you can use a python script at the following address: 
+To get the data easily, you can use a python script at the following address: 
 https://github.com/nitsch/moveonpc/wiki/Calibration-data-CECH%E2%80%90ZCM2
 
-The script will provide you with 2 blocks of the data. Detete the first 2 bytes of the second block (they should look like this "10 81"). Those are just indexes for organization. Then shift the remaining bytes and join the two blocks into one. 
+The script will provide you with 2 blocks of the data. Detete the first 2 bytes of the second block (they should be "10 81"). Those are just indexes for organization. Then shift the remaining bytes and join the two blocks into one. 
 
 <pre>
 10 00 22 10 fd ff 3c 00 1b f0 07 00 d3 ff 2a 00
